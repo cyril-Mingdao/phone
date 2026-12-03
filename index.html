@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v3 影片介紹、影片問答 1 改為內嵌 YouTube 播放器（離開頁面自動暫停），原連結保留為「在 YouTube 開啟」。
   2026-12-04 v2 頂欄全螢幕左側加房子鈕（連宗龍的台語課網站）；「回入口頁」改為返回圖示。
   2026-12-04 v1 重新美編：黑、黃、白主視覺；封面與插圖改為網頁自繪（SVG／CSS），不再使用直式／橫式封面圖；
   獨立入口頁（只有按「開始遊戲」才進入）；全螢幕、QR code、音效、題目一覽鈕融入頂欄；
@@ -149,24 +150,29 @@ body.is-cover .nav{border-top-color:transparent}
 }
 
 /* ── 影片介紹 ── */
-.vi{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:center;align-items:center;column-gap:clamp(20px,5cqw,90px);padding:clamp(14px,4vmin,56px)}
-.vi .art{width:min(40cqw,78cqh)}
-.vi .art svg{width:100%;height:auto;display:block}
-.vi .info{display:flex;flex-direction:column;gap:clamp(8px,2.2vmin,22px);min-width:0;max-width:min(52cqw,820px)}
+.vi{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:center;align-items:center;column-gap:clamp(16px,3cqw,56px);padding:var(--gap)}
+.vi .art{width:min(64cqw,calc((100cqh - 2 * var(--gap)) * 16 / 9))}
+.vi .info{display:flex;flex-direction:column;gap:clamp(8px,2.2vmin,22px);min-width:0;max-width:min(30cqw,560px)}
+/* YouTube 內嵌播放器 */
+.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 clamp(3px,.6vmin,6px) var(--yellow)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.ytlink{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:900;font-size:clamp(12px,min(3cqh,1.4cqw),22px);line-height:1;padding:.55em .9em;border-radius:999px;border:2px solid var(--yellow);background:transparent;color:var(--yellow);text-decoration:none}
+.ytlink:hover,.ytlink:focus-visible{outline:none;background:var(--yellow);color:var(--black)}
+.ytlink svg{width:1em;height:1em}
 .vi .kick{align-self:flex-start;font-weight:900;font-size:clamp(12px,min(3.4cqh,1.6cqw),28px);letter-spacing:.2em;color:var(--black);background:var(--yellow);padding:.35em .8em;border-radius:6px;white-space:nowrap}
-.vi h2{font-weight:900;font-size:clamp(24px,min(10.5cqh,4.6cqw),100px);line-height:1.25}
-.chips{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(13px,min(4cqh,2cqw),34px)}
+.vi h2{font-weight:900;font-size:clamp(20px,min(8cqh,2.9cqw),64px);line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(12px,min(3.2cqh,1.4cqw),26px)}
 .chip{display:inline-flex;gap:.45em;align-items:center;border:2px solid var(--g1);background:var(--g1);border-radius:999px;padding:.3em .8em;white-space:nowrap}
 .chip b{color:var(--yellow)}
-.vi .c-btn{align-self:flex-start;font-size:clamp(18px,min(6.6cqh,3.2cqw),54px)}
+.vi .ytlink{align-self:flex-start}
 @media (orientation:portrait){
   .vi{grid-template-columns:minmax(0,1fr);row-gap:clamp(12px,3cqh,30px);align-content:center;justify-items:center;text-align:center}
-  .vi .art{width:min(70cqw,38cqh)}
+  .vi .art{width:100%}
   .vi .info{align-items:center;max-width:none}
-  .vi .kick,.vi .c-btn{align-self:center}
+  .vi .kick,.vi .ytlink{align-self:center}
+  .vi .ytlink{font-size:clamp(13px,4cqw,20px)}
   .chips{justify-content:center;font-size:clamp(12px,3.6cqw,20px)}
   .vi h2{font-size:clamp(22px,7.5cqw,44px)}
-  .vi .c-btn{font-size:clamp(18px,6cqw,32px)}
 }
 
 /* ── 詞彙複習：六張牌圍著手機 ── */
@@ -188,9 +194,9 @@ body.is-cover .nav{border-top-color:transparent}
 .vq .qc::after,.qs .qc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(5px,1vmin,10px);background:var(--yellow)}
 .vq .media{grid-area:media;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
 .vq .media img{width:100%;height:100%;object-fit:contain;display:block;border-radius:calc(var(--r)*.6)}
-.vq .media.play{background:var(--g1);color:var(--white);flex-direction:column;gap:clamp(10px,2.4vmin,24px)}
-.vq .media.play svg.pl{width:min(30cqh,22cqw);height:auto}
-.vq .media.play .c-btn{font-size:clamp(16px,min(4.6cqh,2.6cqw),36px)}
+.vq .media.ytc{background:var(--g1)}
+.vq .media.ytc .yt{width:auto;height:100%;max-width:100%;box-shadow:none;border-radius:calc(var(--r)*.6)}
+.vq .media.ytc .ytlink{position:absolute;top:calc(var(--gap)*.4);right:calc(var(--gap)*.6);z-index:1;font-size:clamp(11px,min(2.4cqh,1.2cqw),18px);padding:.4em .8em}
 .vq .ans{grid-area:ans}
 .vq .info{grid-area:info;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(var(--gap)*.6);min-height:0}
 .irow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--gap)*.6);min-height:0}
@@ -440,12 +446,18 @@ const VIDEO_SVG = `<svg viewBox="0 0 400 300" aria-hidden="true"><rect x="10" y=
   <circle class="pulse" cx="200" cy="125" r="58" fill="#FFD400"/><path d="M182 95 L236 125 L182 155 Z" fill="#111"/>
   <rect x="40" y="205" width="320" height="10" rx="5" fill="#444"/><rect x="40" y="205" width="120" height="10" rx="5" fill="#FFD400"/>
   <rect x="150" y="248" width="100" height="16" rx="8" fill="#fff"/><rect x="110" y="268" width="180" height="16" rx="8" fill="#fff"/></svg>`;
+// 原「揤我看影片!」連結保留為「在 YouTube 開啟」，影片直接內嵌播放
 function videoBtn(url) {
-    return `<a class="c-btn" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>揤我看影片!</a>`;
+    return `<a class="ytlink" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2.5V7.3l-7.6 7.6-1.8-1.8 7.6-7.6H14zM5 5h6v2.5H7.5v9h9V13H19v6H5z"/></svg>在 YouTube 開啟</a>`;
+}
+function ytId(url) { const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/); return m ? m[1] : ''; }
+function ytEmbed(v) {
+    // 切到該頁才載入（data-src），離開頁面自動暫停
+    return `<div class="yt"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 }
 function videoIntroSlide(v) {
     const s = el('div', 'slide vi');
-    s.innerHTML = `<div class="art">${VIDEO_SVG}</div>
+    s.innerHTML = `<div class="art">${ytEmbed(v)}</div>
       <div class="info"><span class="kick">影片欣賞</span><h2>${esc(v.title)}</h2>
       <div class="chips"><span class="chip"><b>時長</b>${esc(v.time)}</span><span class="chip"><b>來源</b>${esc(v.source)}</span></div>
       ${videoBtn(v.url)}</div>`;
@@ -482,7 +494,7 @@ function videoQSlide(v, index) {
         const img = el('img'); img.src = index === 2 ? 'img/image.gif' : 'img/image_2.gif'; img.alt = '影片片段'; img.draggable = false;
         media.appendChild(img);
     } else {
-        media = el('div', 'card media play', `<svg class="pl" viewBox="0 0 120 120" aria-hidden="true"><circle class="pulse" cx="60" cy="60" r="56" fill="#FFD400"/><path d="M48 36 L86 60 L48 84 Z" fill="#111"/></svg>${videoBtn(v.url)}`);
+        media = el('div', 'card media ytc', `${videoBtn(v.url)}${ytEmbed(v)}`);
         media.prepend(tag('看影片'));
     }
     s.appendChild(media);
@@ -644,6 +656,9 @@ function showSlide(index) {
     document.getElementById('bar').style.width = `${(index / LAST()) * 100}%`;
     document.getElementById('prevBtn').disabled = index <= 1;
     document.getElementById('nextBtn').disabled = index >= LAST();
+    // 內嵌影片：其他頁暫停，目前頁第一次顯示才載入
+    document.querySelectorAll('.yt iframe[src]').forEach(f => { try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'); } catch (e) {} });
+    target.querySelectorAll('.yt iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
     fitSlide(target);
 }
 function nextSlide() { if (currentSlide >= 1 && currentSlide < LAST()) showSlide(currentSlide + 1); }
