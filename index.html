@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v4 影片問答 2、3 也由動圖改為內嵌 YouTube 播放器。
   2026-12-04 v3 影片介紹、影片問答 1 改為內嵌 YouTube 播放器（離開頁面自動暫停），原連結保留為「在 YouTube 開啟」。
   2026-12-04 v2 頂欄全螢幕左側加房子鈕（連宗龍的台語課網站）；「回入口頁」改為返回圖示。
   2026-12-04 v1 重新美編：黑、黃、白主視覺；封面與插圖改為網頁自繪（SVG／CSS），不再使用直式／橫式封面圖；
@@ -482,18 +483,14 @@ function reviewSlide() {
     return s;
 }
 
-/* ===== 影片問答（第 2、3 題原網頁就以動圖呈現） ===== */
+/* ===== 影片問答（三題都內嵌影片） ===== */
 function videoQSlide(v, index) {
     const s = el('div', 'slide vq');
     const q = el('div', 'card qc'); q.appendChild(tag('Q'));
     const qb = el('div', 'box'); qb.appendChild(el('span', 'fit wrap', esc(v.question))); q.appendChild(qb);
     s.appendChild(q);
     let media;
-    if (index === 2 || index === 3) {
-        media = el('div', 'card media'); media.appendChild(tag('看影片'));
-        const img = el('img'); img.src = index === 2 ? 'img/image.gif' : 'img/image_2.gif'; img.alt = '影片片段'; img.draggable = false;
-        media.appendChild(img);
-    } else {
+    {   // 三題都內嵌 YouTube（v4 起第 2、3 題也由動圖改為內嵌影片）
         media = el('div', 'card media ytc', `${videoBtn(v.url)}${ytEmbed(v)}`);
         media.prepend(tag('看影片'));
     }
