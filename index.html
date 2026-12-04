@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v11 滑鼠移到影片上會出現明確的「播放／暫停」大圖示與提示字，點一下即可切換（底部保留 YouTube 控制列）。
   2026-12-04 v9 字・音・義與複習牌的華語解釋改用黃色色塊標示。
   2026-12-04 v10 全頁文字（含 QR 畫面）一律用豆腐烏 Tauhu Oo（本機子集 fonts/tauhu-oo.woff2，tools/make_font.py 產生）。
   2026-12-04 v8 手勢動畫 GIF 改為 MP4（只播放目前頁、不卡頓）；YouTube 背景預載改到第 5 頁才開始。
@@ -173,6 +174,18 @@ body.is-cover .nav{border-top-color:transparent}
 .yt::after{content:"影片載入中…";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-weight:900;font-size:clamp(11px,2.4cqmin,20px);color:var(--white);background:rgba(17,17,17,.75);padding:.35em .9em;border-radius:999px;white-space:nowrap;animation:blink 1.2s ease-in-out infinite}
 .yt.ready::before,.yt.ready::after{display:none}
 @keyframes blink{50%{opacity:.45}}
+/* v11 滑鼠移到影片上：中央顯示「播放／暫停」大圖示＋提示字，點一下切換（底部 16% 留給 YouTube 控制列） */
+.ytctl{position:absolute;left:0;right:0;top:0;bottom:16%;z-index:2;border:0;padding:0;background:transparent;cursor:pointer;display:none}
+.yt.ready .ytctl{display:block}
+.ytctl .ic{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4cqmin,12px);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.ytctl .ic i{display:block;width:clamp(56px,12cqmin,120px);aspect-ratio:1;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/58% no-repeat;box-shadow:0 0 0 clamp(3px,.6cqmin,6px) rgba(17,17,17,.85),0 6px 22px rgba(0,0,0,.55)}
+.yt[data-st="play"] .ytctl .ic i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 6h3.6v12H7zM13.4 6H17v12h-3.6z' fill='%23111'/%3E%3C/svg%3E")}
+.ytctl .ic b{font-size:clamp(12px,2.6cqmin,22px);font-weight:900;color:var(--white);background:rgba(17,17,17,.85);padding:.3em .95em;border-radius:999px;white-space:nowrap}
+.ytctl .ic b::after{content:"點一下播放"}
+.yt[data-st="play"] .ytctl .ic b::after{content:"點一下暫停"}
+.ytctl:hover .ic,.ytctl:focus-visible .ic,.yt.flash .ytctl .ic{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.yt[data-st="pause"] .ytctl .ic{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+@media (hover:none){.ytctl:hover .ic{opacity:0}.yt[data-st="pause"] .ytctl .ic,.yt.flash .ytctl .ic{opacity:1}}
 .ytlink{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:900;font-size:clamp(12px,min(3cqh,1.4cqw),22px);line-height:1;padding:.55em .9em;border-radius:999px;border:2px solid var(--yellow);background:transparent;color:var(--yellow);text-decoration:none}
 .ytlink:hover,.ytlink:focus-visible{outline:none;background:var(--yellow);color:var(--black)}
 .ytlink svg{width:1em;height:1em}
@@ -476,7 +489,11 @@ function videoBtn(url) {
 function ytId(url) { const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/); return m ? m[1] : ''; }
 function loadYT(f) {
     if (!f.dataset.src) return;
-    f.addEventListener('load', () => setTimeout(() => f.parentElement.classList.add('ready'), 300), { once: true });
+    f.addEventListener('load', () => {
+        setTimeout(() => f.parentElement.classList.add('ready'), 300);
+        // 向 YouTube 訂閱播放狀態，讓「播放／暫停」提示跟著實際狀態
+        [200, 1200, 3000].forEach(ms => setTimeout(() => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: f.dataset.yid || 'yt', channel: 'widget' }), '*'); } catch (e) {} }, ms));
+    }, { once: true });
     f.src = f.dataset.src; f.removeAttribute('data-src');
 }
 // 到第 5 頁時，在背景依序預載四支影片（每支間隔 1.5 秒）
@@ -485,9 +502,25 @@ function preloadAllYT() {
     if (ytPreloaded) return; ytPreloaded = true;
     [...document.querySelectorAll('.yt iframe')].forEach((f, i) => setTimeout(() => loadYT(f), 600 + i * 1500));
 }
+function ytCmd(f, func) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*'); } catch (e) {} }
+window.addEventListener('message', e => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    const st = d && d.info && d.info.playerState;
+    if (typeof st !== 'number') return;
+    const f = [...document.querySelectorAll('.yt iframe')].find(x => x.contentWindow === e.source);
+    if (f) f.parentElement.dataset.st = (st === 1 || st === 3) ? 'play' : (st === 2 ? 'pause' : 'idle');
+});
+document.addEventListener('click', e => {
+    const b = e.target.closest('.ytctl'); if (!b) return;
+    const y = b.parentElement, f = y.querySelector('iframe'), playing = y.dataset.st === 'play';
+    ytCmd(f, playing ? 'pauseVideo' : 'playVideo');
+    y.dataset.st = playing ? 'pause' : 'play';
+    y.classList.add('flash'); clearTimeout(y._ft); y._ft = setTimeout(() => y.classList.remove('flash'), 900);
+});
 function ytEmbed(v) {
     // 切到該頁才載入（data-src），離開頁面自動暫停
-    return `<div class="yt" style="background-image:url(https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg)"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+    return `<div class="yt" style="background-image:url(https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg)"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="ytctl" aria-label="播放／暫停影片"><span class="ic"><i></i><b></b></span></button></div>`;
 }
 function videoIntroSlide(v) {
     const s = el('div', 'slide vi');
