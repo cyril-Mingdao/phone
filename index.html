@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v6 影片問答移除「看影片」標籤與「在 YouTube 開啟」列，影片再放大。
   2026-12-04 v5 影片問答題目列縮矮讓給影片；影片介紹標題不斷行；影片先顯示縮圖、預連線並預載前後頁以加快載入。
   2026-12-04 v4 影片問答 2、3 也由動圖改為內嵌 YouTube 播放器。
   2026-12-04 v3 影片介紹、影片問答 1 改為內嵌 YouTube 播放器（離開頁面自動暫停），原連結保留為「在 YouTube 開啟」。
@@ -197,7 +198,7 @@ body.is-cover .nav{border-top-color:transparent}
 .vq .qc::after,.qs .qc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(5px,1vmin,10px);background:var(--yellow)}
 .vq .media{grid-area:media;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
 .vq .media img{width:100%;height:100%;object-fit:contain;display:block;border-radius:calc(var(--r)*.6)}
-.vq .media.ytc{background:var(--g1)}
+.vq .media.ytc{background:var(--g1);padding:calc(var(--gap)*.5)}
 .vq .media.ytc .yt{width:auto;height:100%;max-width:100%;box-shadow:none;border-radius:calc(var(--r)*.6)}
 .vq .media.ytc .ytlink{position:absolute;top:calc(var(--gap)*.4);right:calc(var(--gap)*.6);z-index:1;font-size:clamp(11px,min(2.4cqh,1.2cqw),18px);padding:.4em .8em}
 .vq .ans{grid-area:ans}
@@ -493,8 +494,7 @@ function videoQSlide(v, index) {
     s.appendChild(q);
     let media;
     {   // 三題都內嵌 YouTube（v4 起第 2、3 題也由動圖改為內嵌影片）
-        media = el('div', 'card media ytc', `${videoBtn(v.url)}${ytEmbed(v)}`);
-        media.prepend(tag('看影片'));
+        media = el('div', 'card media ytc', ytEmbed(v));   // v6 移除「看影片」標籤與「在 YouTube 開啟」列，空間讓給影片（播放器內建 YouTube 連結）
     }
     s.appendChild(media);
     s.appendChild(makeFlip('答案', '?', [fitBox(esc(v.answer))], { hap: true }));
