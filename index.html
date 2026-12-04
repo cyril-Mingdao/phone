@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v5 影片問答題目列縮矮讓給影片；影片介紹標題不斷行；影片先顯示縮圖、預連線並預載前後頁以加快載入。
   2026-12-04 v4 影片問答 2、3 也由動圖改為內嵌 YouTube 播放器。
   2026-12-04 v3 影片介紹、影片問答 1 改為內嵌 YouTube 播放器（離開頁面自動暫停），原連結保留為「在 YouTube 開啟」。
   2026-12-04 v2 頂欄全螢幕左側加房子鈕（連宗龍的台語課網站）；「回入口頁」改為返回圖示。
@@ -24,6 +25,7 @@
 <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>咱來耍手機仔</title>
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://static.doubleclick.net">
 <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 <style>
@@ -153,15 +155,15 @@ body.is-cover .nav{border-top-color:transparent}
 /* ── 影片介紹 ── */
 .vi{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:center;align-items:center;column-gap:clamp(16px,3cqw,56px);padding:var(--gap)}
 .vi .art{width:min(64cqw,calc((100cqh - 2 * var(--gap)) * 16 / 9))}
-.vi .info{display:flex;flex-direction:column;gap:clamp(8px,2.2vmin,22px);min-width:0;max-width:min(30cqw,560px)}
+.vi .info{display:flex;flex-direction:column;gap:clamp(8px,2.2vmin,22px);min-width:0}
 /* YouTube 內嵌播放器 */
-.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 clamp(3px,.6vmin,6px) var(--yellow)}
+.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000 center/cover no-repeat;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 clamp(3px,.6vmin,6px) var(--yellow)}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .ytlink{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:900;font-size:clamp(12px,min(3cqh,1.4cqw),22px);line-height:1;padding:.55em .9em;border-radius:999px;border:2px solid var(--yellow);background:transparent;color:var(--yellow);text-decoration:none}
 .ytlink:hover,.ytlink:focus-visible{outline:none;background:var(--yellow);color:var(--black)}
 .ytlink svg{width:1em;height:1em}
 .vi .kick{align-self:flex-start;font-weight:900;font-size:clamp(12px,min(3.4cqh,1.6cqw),28px);letter-spacing:.2em;color:var(--black);background:var(--yellow);padding:.35em .8em;border-radius:6px;white-space:nowrap}
-.vi h2{font-weight:900;font-size:clamp(20px,min(8cqh,2.9cqw),64px);line-height:1.3}
+.vi h2{font-weight:900;font-size:clamp(16px,min(7cqh,2.3cqw),60px);line-height:1.3;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(12px,min(3.2cqh,1.4cqw),26px)}
 .chip{display:inline-flex;gap:.45em;align-items:center;border:2px solid var(--g1);background:var(--g1);border-radius:999px;padding:.3em .8em;white-space:nowrap}
 .chip b{color:var(--yellow)}
@@ -173,7 +175,7 @@ body.is-cover .nav{border-top-color:transparent}
   .vi .kick,.vi .ytlink{align-self:center}
   .vi .ytlink{font-size:clamp(13px,4cqw,20px)}
   .chips{justify-content:center;font-size:clamp(12px,3.6cqw,20px)}
-  .vi h2{font-size:clamp(22px,7.5cqw,44px)}
+  .vi h2{font-size:clamp(16px,6.8cqw,44px)}
 }
 
 /* ── 詞彙複習：六張牌圍著手機 ── */
@@ -188,9 +190,9 @@ body.is-cover .nav{border-top-color:transparent}
 
 /* ── 影片問答 ── */
 .vq{display:grid;gap:var(--gap);padding:var(--gap);
-  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,.62fr) minmax(0,1fr) minmax(0,.85fr);
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,.34fr) minmax(0,1fr) minmax(0,.8fr);
   grid-template-areas:"q q" "media ans" "media info"}
-.vq .qc{grid-area:q;display:flex;padding:calc(var(--gap) + 1.4em) var(--gap) var(--gap)}
+.vq .qc{grid-area:q;display:flex;padding:calc(var(--gap)*.5) calc(var(--gap) + 2.2em) calc(var(--gap)*.5 + clamp(5px,1vmin,10px))}
 .vq .qc .box{flex:1}
 .vq .qc::after,.qs .qc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(5px,1vmin,10px);background:var(--yellow)}
 .vq .media{grid-area:media;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
@@ -205,7 +207,7 @@ body.is-cover .nav{border-top-color:transparent}
 .irow .box{background:var(--g1);border-radius:calc(var(--r)*.7);color:var(--white)}
 .irow .fit{font-weight:700}
 @media (orientation:portrait){
-  .vq{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.7fr) minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.9fr);grid-template-areas:"q" "media" "ans" "info"}
+  .vq{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.5fr) minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.9fr);grid-template-areas:"q" "media" "ans" "info"}
 }
 
 /* ── 比較表 ── */
@@ -454,7 +456,7 @@ function videoBtn(url) {
 function ytId(url) { const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/); return m ? m[1] : ''; }
 function ytEmbed(v) {
     // 切到該頁才載入（data-src），離開頁面自動暫停
-    return `<div class="yt"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+    return `<div class="yt" style="background-image:url(https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg)"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 }
 function videoIntroSlide(v) {
     const s = el('div', 'slide vi');
@@ -655,7 +657,8 @@ function showSlide(index) {
     document.getElementById('nextBtn').disabled = index >= LAST();
     // 內嵌影片：其他頁暫停，目前頁第一次顯示才載入
     document.querySelectorAll('.yt iframe[src]').forEach(f => { try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'); } catch (e) {} });
-    target.querySelectorAll('.yt iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+    // 目前頁與前後頁先載入（到影片頁時已就緒）
+    [index - 1, index, index + 1].forEach(k => { const sl = document.getElementById('slide-' + k); if (sl) sl.querySelectorAll('.yt iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); }); });
     fitSlide(target);
 }
 function nextSlide() { if (currentSlide >= 1 && currentSlide < LAST()) showSlide(currentSlide + 1); }
