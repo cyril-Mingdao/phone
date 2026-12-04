@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v9 字・音・義與複習牌的華語解釋改用黃色色塊標示。
   2026-12-04 v8 手勢動畫 GIF 改為 MP4（只播放目前頁、不卡頓）；YouTube 背景預載改到第 5 頁才開始。
   2026-12-04 v7 影片載入加速：按「開始遊戲」後背景預載全部影片；播放器就緒前顯示縮圖與播放鈕（不再一片黑）。
   2026-12-04 v6 影片問答移除「看影片」標籤與「在 YouTube 開啟」列，影片再放大。
@@ -82,6 +83,8 @@ body.is-cover .nav{border-top-color:transparent}
 .ans .val>.box{flex:1 1 0}
 .ans .val>.box.sub{flex:.62 1 0;color:#444}
 .ans .val>.box.sub .fit{font-weight:700}
+/* 華語解釋：黃色色塊 */
+.ans .val>.box.zh .fit{background:var(--yellow);color:var(--black);font-weight:900;padding:.06em .5em;border-radius:.22em;line-height:1.25}
 .ans.hap .val{box-shadow:inset 0 0 0 clamp(5px,1vmin,10px) var(--yellow)}
 .ans.hap .val .tag{background:var(--yellow);color:var(--black)}
 .ans.revealed .val{opacity:1;transform:none;animation:pop .5s ease}
@@ -387,7 +390,7 @@ function makeFlip(label, big, contentBoxes, opts = {}) {
     return ans;
 }
 function charBoxes(v) {
-    return [fitBox(`${charHTML(v.char)} ${esc(v.pronunciation)}`), fitBox(esc(v.meaning), 'sub')];
+    return [fitBox(`${charHTML(v.char)} ${esc(v.pronunciation)}`), fitBox(esc(v.meaning), 'sub zh')];
 }
 
 /* ===== 封面（自繪：手機＋六種手勢） ===== */

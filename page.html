@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v9 字・音・義與複習牌的華語解釋改用黃色色塊標示。
+  2026-12-04 v8 手勢動畫 GIF 改為 MP4（只播放目前頁、不卡頓）；YouTube 背景預載改到第 5 頁才開始。
+  2026-12-04 v7 影片載入加速：按「開始遊戲」後背景預載全部影片；播放器就緒前顯示縮圖與播放鈕（不再一片黑）。
+  2026-12-04 v6 影片問答移除「看影片」標籤與「在 YouTube 開啟」列，影片再放大。
+  2026-12-04 v5 影片問答題目列縮矮讓給影片；影片介紹標題不斷行；影片先顯示縮圖、預連線並預載前後頁以加快載入。
+  2026-12-04 v4 影片問答 2、3 也由動圖改為內嵌 YouTube 播放器。
+  2026-12-04 v3 影片介紹、影片問答 1 改為內嵌 YouTube 播放器（離開頁面自動暫停），原連結保留為「在 YouTube 開啟」。
+  2026-12-04 v2 頂欄全螢幕左側加房子鈕（連宗龍的台語課網站）；「回入口頁」改為返回圖示。
+  2026-12-04 v1 重新美編：黑、黃、白主視覺；封面與插圖改為網頁自繪（SVG／CSS），不再使用直式／橫式封面圖；
+  獨立入口頁（只有按「開始遊戲」才進入）；全螢幕、QR code、音效、題目一覽鈕融入頂欄；
+  詞彙卡、影片、複習、影片問答、比較表、選擇題各自重新排版，文字自動縮放不溢出；
+  題目、答案、翻牌、作答音效、上一頁／下一頁與鍵盤操作與舊版相同。
+  【引用來源】
+  網頁中使用之圖片蒐集自網路，著作權屬各原權利人，僅限於教學使用。
+  臺羅字型使用「豆腐烏 Tauhu Oo」（https://tauhu.tw/），依 SIL Open Font License 1.1 授權。
+  網頁中連結或嵌入之 YouTube 影片，著作權屬各原權利人，本網頁僅提供連結播放。
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>咱來耍手機仔</title>
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://static.doubleclick.net">
+<link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+<!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
+<style>
+:root{
+  --black:#111111; --yellow:#FFD400; --white:#FFFFFF; --g1:#2A2A2A; --g2:#F5F5F5; --muted:#9a9a9a;
+  --ok:#1f9d55; --ng:#d64545;
+  --gap:clamp(8px,1.8vmin,22px); --r:clamp(12px,2vmin,22px);
+  --font:tauhu-oo,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--white);font-family:var(--font)}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none}
+button{font-family:inherit}
+.hc{letter-spacing:-.3em;margin-right:.3em}  /* 扌回 組字 */
+
+/* ── 頂欄 ── */
+.top{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap);padding:clamp(6px,1.4vmin,14px) clamp(10px,2.2vmin,26px);border-bottom:2px solid var(--g1)}
+.qno{flex:0 0 auto;background:var(--yellow);color:var(--black);font-weight:900;font-size:clamp(14px,3vmin,28px);line-height:1;padding:.32em .7em;border-radius:999px;white-space:nowrap}
+.title{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(16px,3.4vmin,32px);letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title b{color:var(--yellow)}
+.count{flex:0 0 auto;font-weight:900;font-size:clamp(14px,3vmin,28px);color:var(--yellow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.count small{color:var(--muted);font-size:.7em;margin-left:.15em}
+.tools{flex:0 0 auto;display:flex;gap:clamp(4px,1vmin,10px)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:clamp(32px,5.4vmin,46px);height:clamp(32px,5.4vmin,46px);padding:0;border-radius:10px;background:var(--black);color:var(--yellow);border:2px solid var(--yellow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ibtn .qi{width:55%;height:55%}
+.ibtn:hover,.ibtn:focus-visible{background:var(--yellow);color:var(--black);outline:none}
+#tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
+#sndBtn .ex{display:none}#sndBtn.off .en{display:none}#sndBtn.off .ex{display:inline}
+.bar{flex:0 0 auto;height:clamp(4px,.8vmin,8px);background:var(--g1)}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s ease}
+body.is-cover .qno,body.is-cover .count,body.is-cover .title{visibility:hidden}
+/* 入口頁：不顯示進度條、換頁鈕、題目一覽、回入口頁鈕、音效鈕（只能按「開始遊戲」進入） */
+body.is-cover .bar,body.is-cover .nav-btn,body.is-cover #listBtn,body.is-cover #homeBtn,body.is-cover #sndBtn{display:none}
+body.is-cover .nav{border-top-color:transparent}
+@media (max-width:420px){.title{display:none}.top{gap:6px}.count{margin-left:auto}}
+
+/* ── 舞台 ── */
+.stage{flex:1 1 auto;position:relative;min-height:0;container-type:size;z-index:0;isolation:isolate}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.slide.active{opacity:1;pointer-events:auto}
+
+/* ── 共用：卡片、標籤、翻牌 ── */
+.card{position:relative;background:var(--white);color:var(--black);border-radius:var(--r);overflow:hidden;min-height:0;min-width:0}
+.tag{position:absolute;top:0;left:0;background:var(--black);color:var(--yellow);font-weight:900;font-size:clamp(11px,2vmin,19px);line-height:1;padding:.45em .8em;border-bottom-right-radius:calc(var(--r)*.8);white-space:nowrap;z-index:1}
+.box{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
+.fit{font-weight:900;line-height:1.15;white-space:nowrap;text-align:center}
+.fit.pre{white-space:pre}
+.fit.wrap{width:92%;white-space:normal;line-height:1.35}
+.ans{position:relative;border-radius:var(--r);overflow:hidden;min-height:0;min-width:0;background:var(--g1)}
+.ans .val{position:absolute;inset:0;background:var(--white);color:var(--black);border-radius:var(--r);display:flex;flex-direction:column;padding:calc(var(--gap) + 1.4em) var(--gap) var(--gap);opacity:0;transform:scale(.92);transition:opacity .35s ease,transform .35s ease}
+.ans .val>.box{flex:1 1 0}
+.ans .val>.box.sub{flex:.62 1 0;color:#444}
+.ans .val>.box.sub .fit{font-weight:700}
+/* 華語解釋：黃色色塊 */
+.ans .val>.box.zh .fit{background:var(--yellow);color:var(--black);font-weight:900;padding:.06em .5em;border-radius:.22em;line-height:1.25}
+.ans.hap .val{box-shadow:inset 0 0 0 clamp(5px,1vmin,10px) var(--yellow)}
+.ans.hap .val .tag{background:var(--yellow);color:var(--black)}
+.ans.revealed .val{opacity:1;transform:none;animation:pop .5s ease}
+.ans.notag .val{padding-top:var(--gap)}
+@keyframes pop{0%{transform:translateY(16px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+.flip{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:var(--r);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;transition:opacity .3s ease,transform .3s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent;
+  background:var(--g1);color:var(--white);box-shadow:inset 0 0 0 2px #444;padding:4px}
+.ans.hap .flip{background:var(--yellow);color:var(--black);box-shadow:none}
+.flip .big{font-weight:900;font-size:min(9vmin,90px,42cqh);line-height:1;white-space:nowrap}
+.flip .hint{font-size:clamp(10px,1.8vmin,17px);font-weight:700;background:var(--yellow);color:var(--black);padding:.35em .9em;border-radius:999px;white-space:nowrap}
+.ans.hap .flip .hint{background:var(--black);color:var(--yellow)}
+.flip:hover,.flip:focus-visible{outline:none;box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) var(--yellow)}
+.ans.hap .flip:hover,.ans.hap .flip:focus-visible{box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) var(--black)}
+.flip:active{transform:scale(.98)}
+.flip.hidden{opacity:0;transform:scale(.9);pointer-events:none}
+.small .flip .big{font-size:clamp(22px,6vmin,60px)}
+.small .flip .hint{display:none}
+@media (max-height:520px){.flip .hint{display:none}}
+.c-btn{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;font-weight:900;line-height:1;padding:.7em 1.3em;border-radius:14px;border:2px solid var(--yellow);background:var(--yellow);color:var(--black);cursor:pointer;text-decoration:none;transition:transform .15s ease,background .2s ease}
+.c-btn:hover,.c-btn:focus-visible{outline:none;transform:translateY(-2px);background:var(--white);border-color:var(--white);color:var(--black)}
+.c-btn svg{width:1em;height:1em;flex:0 0 auto}
+
+/* ── 封面（自繪） ── */
+.cover{display:grid;grid-template-columns:minmax(0,max-content) auto;justify-content:center;align-items:center;column-gap:clamp(28px,5cqw,110px);padding:clamp(14px,4vmin,56px) clamp(16px,4cqw,72px);overflow:hidden}
+.cover::before{content:"手";position:absolute;right:-.12em;bottom:-.3em;font-size:min(72vmin,620px);font-weight:900;line-height:1;color:var(--white);opacity:.04;pointer-events:none}
+.c-text{position:relative;display:flex;flex-direction:column;gap:clamp(8px,2vmin,22px);min-width:0}
+.c-kicker{align-self:flex-start;font-weight:900;font-size:clamp(12px,2.2vmin,20px);letter-spacing:.2em;color:var(--black);background:var(--yellow);padding:.35em .8em;border-radius:6px;white-space:nowrap}
+.c-title{font-weight:900;font-size:clamp(36px,min(13cqh,6.4cqw),170px);line-height:1.05;letter-spacing:.04em;white-space:nowrap}
+.c-title b{color:var(--yellow)}
+.c-roma{font-size:clamp(16px,min(5cqh,2.7cqw),52px);font-weight:700;color:var(--yellow);letter-spacing:.03em;white-space:nowrap}
+.c-desc{font-size:clamp(13px,min(3.2cqh,1.75cqw),27px);color:#ddd;line-height:1.6;max-width:25em}
+.c-desc em{font-style:normal;color:var(--black);background:var(--yellow);padding:0 .3em;border-radius:4px;font-weight:900;white-space:nowrap}
+.c-actions{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,16px);margin-top:clamp(4px,1vmin,12px)}
+.cover .c-btn{font-size:clamp(16px,min(4.6cqh,2.6cqw),38px)}
+.c-meta{font-size:clamp(11px,min(2.2cqh,1.2cqw),18px);color:var(--muted);white-space:nowrap}
+.c-art{position:relative;width:min(44cqw,calc(88cqh * 1.333));min-width:0;display:flex;align-items:center;justify-content:center}
+.c-art svg{width:100%;height:auto;aspect-ratio:560/420;display:block;overflow:visible}
+.flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.swipe{animation:swipe 2.4s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-70px)}}
+@media (orientation:portrait){
+  .cover{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-content:stretch;align-items:start;align-content:stretch;row-gap:clamp(10px,2cqh,24px)}
+  .c-art{width:100%;height:100%;min-height:0}
+  .c-art svg{width:auto;height:auto;max-width:100%;max-height:100%}
+  .c-text{align-items:center;text-align:center}
+  .c-kicker{align-self:center}
+  .c-actions{justify-content:center}
+  .c-title{font-size:clamp(34px,13.5cqw,120px)}
+  .c-roma{font-size:clamp(15px,5.4cqw,40px)}
+  .c-desc{font-size:clamp(13px,3.8cqw,22px)}
+  .cover .c-btn{font-size:clamp(16px,5cqw,30px)}
+  .c-meta{font-size:clamp(10px,2.9cqw,16px);white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.swipe{animation:none}}
+
+/* ── 詞彙卡：動作 → 字音義 ＋ 部位／動作／力頭／範圍 ── */
+.vs{display:grid;gap:var(--gap);padding:var(--gap);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr);
+  grid-template-areas:"gif rows" "char rows"}
+.vs .gif{grid-area:gif;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
+.vs .gif video{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none}
+.vs .char{grid-area:char}
+.vs .rows{grid-area:rows;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap);min-height:0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);min-height:0}
+.lab{display:flex;align-items:center;justify-content:center;background:var(--black);color:var(--yellow);border:2px solid var(--yellow);border-radius:var(--r);font-weight:900;font-size:min(4.4vmin,40px);padding:0 .6em;white-space:nowrap;writing-mode:horizontal-tb}
+@media (orientation:portrait){
+  .vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:"gif char" "rows rows"}
+  .lab{font-size:clamp(14px,4.6vw,28px);padding:0 .45em}
+}
+
+/* ── 影片介紹 ── */
+.vi{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:center;align-items:center;column-gap:clamp(16px,3cqw,56px);padding:var(--gap)}
+.vi .art{width:min(64cqw,calc((100cqh - 2 * var(--gap)) * 16 / 9))}
+.vi .info{display:flex;flex-direction:column;gap:clamp(8px,2.2vmin,22px);min-width:0}
+/* YouTube 內嵌播放器 */
+.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000 center/cover no-repeat;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 clamp(3px,.6vmin,6px) var(--yellow)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .4s ease}
+.yt.ready iframe{opacity:1}
+/* 播放器就緒前：縮圖＋播放鈕＋「載入中」，不會看到一片黑 */
+.yt::before{content:"";position:absolute;left:50%;top:50%;width:clamp(48px,9cqmin,96px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/60% no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.yt::after{content:"影片載入中…";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-weight:900;font-size:clamp(11px,2.4cqmin,20px);color:var(--white);background:rgba(17,17,17,.75);padding:.35em .9em;border-radius:999px;white-space:nowrap;animation:blink 1.2s ease-in-out infinite}
+.yt.ready::before,.yt.ready::after{display:none}
+@keyframes blink{50%{opacity:.45}}
+.ytlink{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:900;font-size:clamp(12px,min(3cqh,1.4cqw),22px);line-height:1;padding:.55em .9em;border-radius:999px;border:2px solid var(--yellow);background:transparent;color:var(--yellow);text-decoration:none}
+.ytlink:hover,.ytlink:focus-visible{outline:none;background:var(--yellow);color:var(--black)}
+.ytlink svg{width:1em;height:1em}
+.vi .kick{align-self:flex-start;font-weight:900;font-size:clamp(12px,min(3.4cqh,1.6cqw),28px);letter-spacing:.2em;color:var(--black);background:var(--yellow);padding:.35em .8em;border-radius:6px;white-space:nowrap}
+.vi h2{font-weight:900;font-size:clamp(16px,min(7cqh,2.3cqw),60px);line-height:1.3;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(12px,min(3.2cqh,1.4cqw),26px)}
+.chip{display:inline-flex;gap:.45em;align-items:center;border:2px solid var(--g1);background:var(--g1);border-radius:999px;padding:.3em .8em;white-space:nowrap}
+.chip b{color:var(--yellow)}
+.vi .ytlink{align-self:flex-start}
+@media (orientation:portrait){
+  .vi{grid-template-columns:minmax(0,1fr);row-gap:clamp(12px,3cqh,30px);align-content:center;justify-items:center;text-align:center}
+  .vi .art{width:100%}
+  .vi .info{align-items:center;max-width:none}
+  .vi .kick,.vi .ytlink{align-self:center}
+  .vi .ytlink{font-size:clamp(13px,4cqw,20px)}
+  .chips{justify-content:center;font-size:clamp(12px,3.6cqw,20px)}
+  .vi h2{font-size:clamp(16px,6.8cqw,44px)}
+}
+
+/* ── 詞彙複習：六張牌圍著手機 ── */
+.rv{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:repeat(3,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"c0 ph c3" "c1 ph c4" "c2 ph c5"}
+.rv .ph{grid-area:ph;display:flex;align-items:center;justify-content:center;width:min(24cqw,46cqh)}
+.rv .ph svg{width:100%;height:auto;max-height:100%}
+@media (orientation:portrait){
+  .rv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c0 c3" "c1 c4" "c2 c5"}
+  .rv .ph{display:none}
+}
+
+/* ── 影片問答 ── */
+.vq{display:grid;gap:var(--gap);padding:var(--gap);
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,.34fr) minmax(0,1fr) minmax(0,.8fr);
+  grid-template-areas:"q q" "media ans" "media info"}
+.vq .qc{grid-area:q;display:flex;padding:calc(var(--gap)*.5) calc(var(--gap) + 2.2em) calc(var(--gap)*.5 + clamp(5px,1vmin,10px))}
+.vq .qc .box{flex:1}
+.vq .qc::after,.qs .qc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(5px,1vmin,10px);background:var(--yellow)}
+.vq .media{grid-area:media;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
+.vq .media img{width:100%;height:100%;object-fit:contain;display:block;border-radius:calc(var(--r)*.6)}
+.vq .media.ytc{background:var(--g1);padding:calc(var(--gap)*.5)}
+.vq .media.ytc .yt{width:auto;height:100%;max-width:100%;box-shadow:none;border-radius:calc(var(--r)*.6)}
+.vq .media.ytc .ytlink{position:absolute;top:calc(var(--gap)*.4);right:calc(var(--gap)*.6);z-index:1;font-size:clamp(11px,min(2.4cqh,1.2cqw),18px);padding:.4em .8em}
+.vq .ans{grid-area:ans}
+.vq .info{grid-area:info;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(var(--gap)*.6);min-height:0}
+.irow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--gap)*.6);min-height:0}
+.irow .lab{font-size:min(3vmin,26px);border-radius:calc(var(--r)*.7)}
+.irow .box{background:var(--g1);border-radius:calc(var(--r)*.7);color:var(--white)}
+.irow .fit{font-weight:700}
+@media (orientation:portrait){
+  .vq{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.5fr) minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.9fr);grid-template-areas:"q" "media" "ans" "info"}
+}
+
+/* ── 比較表 ── */
+.tb{display:flex;align-items:center;justify-content:center;padding:var(--gap)}
+.tb .wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.cmp{border-collapse:separate;border-spacing:.18em;font-weight:700;line-height:1.25;color:var(--black)}
+.cmp th,.cmp td{text-align:center;vertical-align:middle;padding:.3em .5em;border-radius:.35em;white-space:nowrap}
+.cmp .hd{background:var(--black);color:var(--white);box-shadow:inset 0 0 0 2px var(--yellow);font-weight:900}
+.cmp .hd .zh{color:var(--yellow);font-size:1.45em;display:block}
+.cmp .rh{background:var(--yellow);color:var(--black);font-weight:900;font-size:1.2em}
+.cmp .corner{background:transparent;border:0}
+.cmp td{background:var(--white)}
+.cmp td .roma{display:block;font-weight:600;font-size:.86em;color:#333}
+.tb .tP{display:none}
+@media (orientation:portrait){.tb .tL{display:none}.tb .tP{display:table}}
+
+/* ── 選擇題 ── */
+.qs{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:minmax(0,1.05fr) minmax(0,1fr)}
+.qs .qc{display:flex;flex-direction:column;padding:calc(var(--gap) + 1.6em) var(--gap) calc(var(--gap) + .6vmin)}
+.qs .qc .qbox{flex:1 1 0}
+.qs .qc .hbox{flex:0 0 26%;color:#555}
+.qs .qc .hbox .fit{font-weight:700}
+.qs .qc .hbox .fit b{color:var(--black);background:var(--yellow);padding:0 .3em;border-radius:.2em;margin-right:.3em}
+.blank{display:inline-block;width:1.7em;height:.95em;vertical-align:-.12em;margin:0 .12em;border-bottom:.12em solid var(--black);background:rgba(255,212,0,.55);border-radius:.12em .12em 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gap);min-height:0}
+.opt{position:relative;display:flex;align-items:center;gap:.5em;min-width:0;min-height:0;padding:0 .6em;border-radius:var(--r);border:2px solid var(--g1);background:var(--g1);color:var(--white);cursor:pointer;font-weight:900;transition:background .2s ease,border-color .2s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+.opt .ol{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:min(7vmin,56px);height:min(7vmin,56px);border-radius:50%;background:var(--yellow);color:var(--black);font-size:min(4vmin,30px)}
+.opt .box{flex:1 1 auto;height:100%}
+.opt:hover,.opt:focus-visible{outline:none;border-color:var(--yellow)}
+.opt.correct{background:var(--ok);border-color:var(--ok);color:var(--white)}
+.opt.correct .ol{background:var(--white);color:var(--ok)}
+.opt.wrong{background:var(--ng);border-color:var(--ng);animation:shake .45s ease}
+.opt.wrong .ol{background:var(--white);color:var(--ng)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (orientation:portrait){
+  .qs{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr)}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.opt.wrong{animation:none}}
+
+/* ── 題目一覽 ── */
+#list{position:fixed;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;padding:clamp(12px,3vmin,36px);gap:clamp(10px,2vmin,20px)}
+#list[hidden]{display:none}
+.l-head{display:flex;align-items:center;gap:var(--gap)}
+.l-head h2{flex:1;font-size:clamp(20px,4vmin,36px);font-weight:900;letter-spacing:.1em;white-space:nowrap}
+.l-head h2 b{color:var(--yellow)}
+.l-grid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(130px,22vmin,210px),1fr));gap:clamp(8px,1.6vmin,16px);align-content:start}
+.l-item{display:flex;align-items:center;gap:.6em;padding:.65em .9em;border-radius:12px;border:2px solid var(--g1);background:var(--g1);color:var(--white);cursor:pointer;font-size:clamp(14px,2.6vmin,22px);font-weight:900;white-space:nowrap;text-align:left;overflow:hidden}
+.l-item span{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:1.8em;height:1.8em;border-radius:999px;background:var(--black);color:var(--yellow);font-size:.75em}
+.l-item:hover,.l-item:focus-visible{outline:none;border-color:var(--yellow)}
+.l-item.cur{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.l-item.cur span{background:var(--black)}
+.l-sec{grid-column:1/-1;color:var(--yellow);font-weight:900;font-size:clamp(13px,2.2vmin,19px);letter-spacing:.15em;margin-top:.4em;border-bottom:2px solid var(--g1);padding-bottom:.3em}
+
+/* ── 底欄 ── */
+.nav{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap);padding:clamp(6px,1.4vmin,14px) clamp(10px,2.2vmin,26px);border-top:2px solid var(--g1)}
+.nav-btn{flex:1 1 0;justify-content:center;display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;font-weight:900;font-size:clamp(14px,2.8vmin,24px);line-height:1;padding:.6em 1.2em;border-radius:12px;border:2px solid var(--yellow);background:var(--yellow);color:var(--black);cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease}
+.nav-btn.ghost{background:var(--black);color:var(--yellow)}
+.nav-btn:hover:not(:disabled),.nav-btn:focus-visible:not(:disabled){outline:none;transform:translateY(-2px);background:var(--white);border-color:var(--white);color:var(--black)}
+.nav-btn:disabled{background:var(--g1);border-color:var(--g1);color:#666;cursor:not-allowed}
+.nav-btn svg{width:1em;height:1em;flex:0 0 auto}
+.copy{margin-left:auto;color:var(--muted);font-size:clamp(10px,1.6vmin,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+@media (max-width:520px){.nav-btn{padding:.6em .6em}.copy{font-size:10px;white-space:normal;max-width:8.6em;line-height:1.3}}
+.l-head .nav-btn{flex:0 0 auto}
+
+/* ── QR code 全螢幕 ── */
+#tqrfull{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#tqrfull[hidden]{display:none}
+#tqrfull .qrimg{width:min(96vw,calc(100vh - 64px));aspect-ratio:1}
+#tqrfull .qrimg svg{display:block;width:100%;height:100%}
+#tqrfull .qrft{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+#tqrfull .qrh{grid-column:2;font-size:clamp(12px,1.8vh,18px);color:#777;white-space:nowrap}
+#tqrfull .qrc{grid-column:3;justify-self:end;text-align:right;font-size:clamp(11px,1.5vh,14px);color:#888;line-height:1.5;white-space:nowrap}
+@media (max-width:520px){#tqrfull .qrft{grid-template-columns:1fr;justify-items:center;gap:2px}#tqrfull .qrh,#tqrfull .qrc{grid-column:1}}
+</style>
+</head>
+<body class="is-cover">
+  <header class="top">
+    <span class="qno" id="qno">詞彙 1</span>
+    <span class="title">咱來<b>耍手機仔</b></span>
+    <span class="count" id="count">1<small>/44</small></span>
+    <span class="tools">
+      <button type="button" class="ibtn" id="homeBtn" title="回入口頁" aria-label="回入口頁"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 4 4 9l5 5M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/></svg></button>
+      <button type="button" class="ibtn" id="sndBtn" title="作答音效：開" aria-label="作答音效：開"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.6-.4 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
+      <button type="button" class="ibtn" id="listBtn" title="題目一覽" aria-label="題目一覽"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h3v3H3zm5 0h13v3H8zM3 10.5h3v3H3zm5 0h13v3H8zM3 17h3v3H3zm5 0h13v3H8z"/></svg></button>
+      <a class="ibtn" id="siteBtn" href="https://sites.google.com/ms.mingdao.edu.tw/tsiam" target="_blank" rel="noopener" title="宗龍的台語課網站" aria-label="宗龍的台語課網站"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></a>
+      <button type="button" class="ibtn" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button>
+      <button type="button" class="ibtn" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button>
+    </span>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="nav">
+    <button class="nav-btn ghost" id="prevBtn" onclick="prevSlide()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/></svg>上一頁</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextSlide()">下一頁<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 4.6 7 6.2 12.8 12 7 17.8l1.6 1.6L16 12z"/></svg></button>
+    <span class="copy">© 2026 詹宗龍（臺中明道中學）</span>
+  </nav>
+
+  <div id="list" hidden role="dialog" aria-label="題目一覽">
+    <div class="l-head"><h2>題目<b>一覽</b></h2><button type="button" class="nav-btn ghost" id="listClose">關閉</button></div>
+    <div class="l-grid" id="listGrid"></div>
+  </div>
+
+<script>
+/* ===== 原網頁資料（由 tools/build.py 自原檔原樣注入） ===== */
+const AUDIO = {"media1.mp3": {"data": "SUQzAwAAAAAfdlRJVDIAAAAMAAAAZXNvdW5kcy5vcmdUUEUxAAAADAAAAGVzb3VuZHMub3JnVEFMQgAAAAwAAABlc291bmRzLm9yZ1RZRVIAAAAFAAAAMjAxNFRDT04AAAAFAAAAUm9ja0NPTU0AAAAPAAAAZW5nAGV4Y2VsbGVudCFUUkNLAAAABgAAADA0LzE2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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", "mime": "audio/mpeg"}, "media2.mp3": {"data": "SUQzBAAAAAAAflRYWFgAAAASAAAAbWFqb3JfYnJhbmQAaXNvbQBUWFhYAAAAEwAAAG1pbm9yX3ZlcnNpb24ANTEyAFRYWFgAAAAkAAAAY29tcGF0aWJsZV9icmFuZHMAaXNvbWlzbzJhdmMxbXA0MQBUU1NFAAAADQAAAExhdmY1Mi41NC4wAP/7kGQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVWECQFgXyDi5mXO8iYgPHlWM51WpBc0uSgNQPxIiFiZq4QssaIHoEwWSVi5tJzoWpDQQiCc51vlez4ePKZ2wIe5F8HoMhfIOS9uE3LG3FsOhklf7vZ481DV7PHhv1e/snDkUEFDFRKr1ez2gKxXx4CsVk0Nn2/3AeRIavZ7K9ns8ZP/7kmS+j/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABHlPd5TL9/vFPTL9/tgQxQQUMVEqvV7/cBWKOdgQxQVT6jhIe5qQ5FBBOc64RpqtSGgoIKfOtzY3+8UpTWYmob+Ph48ywRIb9/uA80ITEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUsJBMOBwCAQKAMBAAADmZ68mYiMGGLxQe6wabdeSG95sALiQc0gtogc0mBQYMgQc3K6AGoMANLhBUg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ta3zM1ma1rWtrTWtcOj6AJgJCMjORBBqDUSj6wuCoK4iBo8Igaf5Y9/4NA0DR2WBoGYNA0DQKu/BU9+VBU9+WBo6VBUFQWTEFUxBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmTggAaaV1bua0AEAAANIMAAAA1IhPhdhgAAAAA0g4AABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OC4yVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5Jk/4/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmS/D/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5JkAA/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARMQU1FMy45OC4yVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZL8P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OC4yVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5Jkvw/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmS/D/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5JkAA/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARMQU1FMy45OC4yVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZL8P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OC4yVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5Jkvw/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuOTguMlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk4LjJVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmS/D/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", "mime": "audio/mpeg"}};
+const questions = [{"num": 1, "q": "共身軀的鉎 ___ ___咧", "ans": "鑢lù", "hint": "把身體的汙垢刷一刷", "img": "image15.png"}, {"num": 2, "q": "伊用正手的大頭拇共家己倒手手股的手毛 ___ 掉矣", "ans": "甪lut", "hint": "他用右手大拇指把自己左前臂的毛搓掉了", "img": "image15.png"}, {"num": 3, "q": "刀仔提去 ___ 一下", "ans": "huê", "hint": "刀子拿去磨一下", "img": "image15.png"}, {"num": 4, "q": "用 ___ 仔剃頭真方便", "ans": "攄lu", "hint": "用推剪頭髮的器具剃頭很方便", "img": "image15.png"}, {"num": 5, "q": "頭毛小 ___ 一下", "ans": "掰pué", "hint": "頭髮稍微撥一下,整理一下", "img": "image16.png"}, {"num": 6, "q": "我的手去 ___ 著壁頂的油漆", "ans": "huê", "hint": "我的手沾到牆壁上的油漆", "img": "image16.png"}, {"num": 7, "q": "共箱仔 ___ 較邊仔咧", "ans": "攄lu", "hint": "把箱子推往旁邊一點", "img": "image15.png"}, {"num": 8, "q": "我話若欲講透機,你目屎會 ___ 袂離", "ans": "掰pué", "hint": "我要是把話都挑明說透,你會淚流不止", "img": "image15.png"}, {"num": 9, "q": "你莫 ___ 人的根仔絡仔", "ans": "黜thuh", "hint": "你不要揭人家的瘡疤", "img": "image15.png"}, {"num": 10, "q": "現代人買物件的時,真濟人是用 ___ 卡的", "ans": "鑢lù", "hint": "現代人買東西的時候,很多人是用刷卡的", "img": "image15.png"}, {"num": 11, "q": "你去提布 ___ 仔來 ___ thài-lù", "ans": "攄lu", "hint": "你去拿拖把來拖磁磚", "img": "image18.png"}, {"num": 12, "q": "塗跤愛 ___ 予清氣", "ans": "鑢lù", "hint": "地板要刷乾淨", "img": "image16.png"}, {"num": 13, "q": "伊誠愛共人 ___ 臭", "ans": "黜thuh", "hint": "他很愛揭人的瘡疤", "img": "image16.png"}, {"num": 14, "q": "柴做的物件愛 ___ 予伊平才好看", "ans": "鑢lù", "hint": "木材做的東西要磨平才好看", "img": "image16.png"}, {"num": 15, "q": "你臭奶羶都猶未 ___ 咧,就想欲飛上天矣喔!", "ans": "甪lut", "hint": "你身上的乳臭味還沒脫落,就想要飛上天了!", "img": "image16.png"}, {"num": 16, "q": "伊真愛歕雞胿,總有一工會予人 ___ 破", "ans": "黜thuh", "hint": "他很喜歡吹牛,總有一天會被人戳破", "img": "image16.png"}, {"num": 17, "q": "你去共䆀手手捗的垃圾 ___ 掉", "ans": "甪lut", "hint": "你去把左手手掌的髒污搓掉", "img": "image16.png"}, {"num": 18, "q": "煎過物件的鼎誠歹 ___", "ans": "鑢lù", "hint": "煎過東西的鍋子很難刷", "img": "image16.png"}, {"num": 19, "q": "我的跤頭趺 ___ 破皮矣", "ans": "鑢lù", "hint": "我的膝蓋擦破皮了", "img": "image16.png"}, {"num": 20, "q": "用 ___ 仔 ___ 塗跤真方便", "ans": "鑢lù", "hint": "用刷子刷地板很方便", "img": "image17.png"}, {"num": 21, "q": "阿明仔佇做兵進前先去 ___ 光頭", "ans": "攄lu", "hint": "阿明在當兵前先去剃光頭", "img": "image16.png"}, {"num": 22, "q": "布 ___ 仔都烏汁汁矣,你閣提來 ___ 塗跤", "ans": "攄lu", "hint": "拖把都已經又黑又髒了,你還拿來拖地", "img": "image18.png"}, {"num": 23, "q": "伊欲共我拍,我用手共伊 ___ 開", "ans": "掰pué", "hint": "他要打我,我用手把他擋開", "img": "image18.png"}, {"num": 24, "q": "這件代誌你莫 ___ 予我", "ans": "攄lu", "hint": "這件事情你不要推給我", "img": "image16.png"}, {"num": 25, "q": "愛用棕 ___ 仔較簡單 ___ 清氣", "ans": "鑢lù", "hint": "要用棕製刷子比較容易刷乾淨", "img": "image18.png"}, {"num": 26, "q": "我的衫予人 ___ 一空真大空", "ans": "黜thuh", "hint": "我的衣服被人家戳破一個大洞", "img": "image16.png"}, {"num": 27, "q": "索仔愛拍死結才袂 ___ 去", "ans": "甪lut", "hint": "繩子要打死結才不會鬆脫", "img": "image16.png"}, {"num": 28, "q": "___ 人飯碗", "ans": "黜thuh", "hint": "搶人家飯碗", "img": "image16.png"}, {"num": 29, "q": "上崎的時若雄雄熄火,車會倒退 ___", "ans": "攄lu", "hint": "上坡時如果突然熄火,車子會向後滑動", "img": "image16.png"}, {"num": 30, "q": "無氣力通佮人 ___ 會遮的政治問題", "ans": "掰pué", "hint": "沒有體力能跟別人爭辯這些政治問題", "img": "image18.png"}, {"num": 31, "q": "伊當咧 ___ 頭毛", "ans": "攄lu", "hint": "他正在理髮", "img": "image16.png"}, {"num": 32, "q": "___ 塗機的功能是 ___ 塗沙用的", "ans": "黜thuh或攄lu", "hint": "推土機的功能是鏟砂土的", "img": "image18.png"}];
+const videos = [
+            { title: "原來滑手機的台語這樣說", time: "01'22", source: "Youtube(華視-潮台教室)", url: "https://www.youtube.com/watch?v=dY4CoY_K5w4", thumbnail: "image8.png" },
+            { question: "請問影片內底的手勢是佗一个動詞?", answer: "掰 pué", hint: "撥、拂", title: "〈晚安大小姐〉 登上打歌舞台", time: "00'29", source: "Youtube(鏡新聞)", url: "https://youtu.be/3m78vGfATkA" },
+            { question: "請問影片內底的手勢是佗一个動詞?", answer: "攄 lu", hint: "推、拂", title: "神魔之塔 轉珠神", time: "00'12", source: "Youtube(遊戲速播)", url: "https://youtu.be/cZFhqFHCbhM" },
+            { question: "請問影片內底的手勢是佗一个動詞?", answer: "鑢 lù", hint: "用力摩擦", title: "手機螢幕別用酒精擦", time: "00'25", source: "Youtube(月亮愛生活)", url: "https://youtu.be/eYGDyflWhq4" }
+        ];
+const vocabulary = [
+            { char: "<span style='letter-spacing: -0.3em;'>扌回</span>", pronunciation: "huê", meaning: "輕輕的拂", part: "指指 指腹 kí-tsáinn tsáinn-pak", action: "徙手股 suá tshiú-kóo", force: "輕 khin", range: "闊 khuah", image: "image7.gif" },
+            { char: "掰", pronunciation: "pué", meaning: "撥、拂", part: "指指 倚指甲邊 kí-tsáinn uá tsíng-kah-pinn", action: "轉手腕 tńg tshiú-uánn", force: "輕 khin", range: "闊 khuah", image: "image10.gif" },
+            { char: "鑢", pronunciation: "lù", meaning: "用力摩擦", part: "指指 指腹 kí-tsáinn tsáinn-pak", action: "徙手股 suá tshiú-kóo", force: "重 tāng", range: "中 tiong", image: "image11.gif" },
+            { char: "甪", pronunciation: "lut", meaning: "小範圍摩擦", part: "大頭拇指腹 tuā-thâu-bú tsáinn-pak", action: "轉手腕 tńg tshiú-uánn", force: "上重 siōng tāng", range: "上狹 siōng e̍h", image: "image12.gif" },
+            { char: "攄", pronunciation: "lu", meaning: "推、拂", part: "指指 指腹 kí-tsáinn tsáinn-pak", action: "徙手股 suá tshiú-kóo", force: "中 tiong", range: "闊 khuah", image: "image13.gif" },
+            { char: "黜", pronunciation: "thuh", meaning: "戳", part: "指指 指腹 kí-tsáinn tsáinn-pak", action: "徙手股 suá tshiú-kóo", force: "中 tiong", range: "孤點 koo-tiám", image: "image14.gif" }
+        ];
+const TABLE_HTML = "<thead>\n                            <tr><th></th><th><span style='letter-spacing: -0.25em;'>扌回</span><br>huê</th><th>掰<br>pué</th><th>鑢<br>lù</th><th>甪<br>lut</th><th>攄<br>lu</th><th>黜<br>thuh</th></tr>\n                        </thead>\n                        <tbody>\n                            <tr><td class=\"row-header\">部位</td><td style=\"background:#FFD6E8;\">指指<br>指腹<br>kí-tsáinn tsáinn-pak</td><td style=\"background:#C7F0DB;\">指指<br>倚指甲邊<br>kí-tsáinn uá tsíng-kah-pinn</td><td style=\"background:#FFD6E8;\">指指<br>指腹<br>kí-tsáinn tsáinn-pak</td><td style=\"background:#FFF3B0;\">大頭拇<br>指腹<br>tuā-thâu-bú tsáinn-pak</td><td style=\"background:#FFD6E8;\">指指<br>指腹<br>kí-tsáinn tsáinn-pak</td><td style=\"background:#FFD6E8;\">指指<br>指腹<br>kí-tsáinn tsáinn-pak</td></tr>\n                            <tr><td class=\"row-header\">動作</td><td style=\"background:#FFF3B0;\">徙手股<br>suá tshiú-kóo</td><td style=\"background:#E3D4FF;\">轉手腕<br>tńg tshiú-uánn</td><td style=\"background:#FFF3B0;\">徙手股<br>suá tshiú-kóo</td><td style=\"background:#E3D4FF;\">轉手腕<br>tńg tshiú-uánn</td><td style=\"background:#FFF3B0;\">徙手股<br>suá tshiú-kóo</td><td style=\"background:#FFF3B0;\">徙手股<br>suá tshiú-kóo</td></tr>\n                            <tr><td class=\"row-header\">力頭</td><td style=\"background:#C9E7FF;\">輕<br>khin</td><td style=\"background:#C9E7FF;\">輕<br>khin</td><td style=\"background:#FFDAB4;\">重<br>tāng</td><td style=\"background:#FFD6E8;\">上重<br>siōng tāng</td><td style=\"background:#C7F0DB;\">中<br>tiong</td><td style=\"background:#C7F0DB;\">中<br>tiong</td></tr>\n                            <tr><td class=\"row-header\">範圍</td><td style=\"background:#FFD6E8;\">闊<br>khuah</td><td style=\"background:#FFD6E8;\">闊<br>khuah</td><td style=\"background:#C7F0DB;\">中<br>tiong</td><td style=\"background:#FFF3B0;\">上狹<br>siōng e̍h</td><td style=\"background:#FFD6E8;\">闊<br>khuah</td><td style=\"background:#E3D4FF;\">孤點<br>koo-tiám</td></tr>\n                        </tbody>";
+
+let currentSlide = 0;
+let soundEnabled = true;
+const slideInfo = [];   // {label, name, sec}
+
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function tag(t) { return el('span', 'tag', t); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function charHTML(c) { return c.replace(/<span[^>]*>(.*?)<\/span>/, '<span class="hc">$1</span>'); }
+function plain(c) { return c.replace(/<[^>]*>/g, ''); }
+function fitBox(html, cls) { const b = el('div', 'box' + (cls ? ' ' + cls : '')); b.appendChild(el('span', 'fit', html)); return b; }
+// 「指指 指腹 kí-tsáinn tsáinn-pak」→ 漢字一行、臺羅一行
+function splitHanRoma(s) {
+    const t = s.split(' '); const i = t.findIndex(w => /[a-zA-Z]/.test(w));
+    return i <= 0 ? [s, ''] : [t.slice(0, i).join(' '), t.slice(i).join(' ')];
+}
+
+/* ===== 音效（原網頁 media1／media2） ===== */
+function playSound(type) {
+    if (!soundEnabled) return;
+    const m = AUDIO[type === 'correct' ? 'media2.mp3' : 'media1.mp3'];
+    const audio = new Audio(`data:${m.mime};base64,${m.data}`);
+    audio.play().catch(e => console.log('音效播放失敗:', e));
+}
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const b = document.getElementById('sndBtn'), t = soundEnabled ? '作答音效：開' : '作答音效：關';
+    b.classList.toggle('off', !soundEnabled); b.title = t; b.setAttribute('aria-label', t);
+}
+
+/* ===== 翻牌（點「?」看答案；答案保留，與舊版相同） ===== */
+function makeFlip(label, big, contentBoxes, opts = {}) {
+    const ans = el('div', 'ans' + (opts.hap ? ' hap' : '') + (label ? '' : ' notag') + (opts.cls ? ' ' + opts.cls : ''));
+    const val = el('div', 'val');
+    if (label) val.appendChild(tag(label));
+    contentBoxes.forEach(b => val.appendChild(b));
+    ans.appendChild(val);
+    const flip = el('button', 'flip');
+    flip.type = 'button';
+    flip.setAttribute('aria-label', `${label || '答案'}：點一下看答案`);
+    flip.innerHTML = `<span class="big">${big}</span><span class="hint">點一下看答案</span>`;
+    flip.addEventListener('click', () => { flip.classList.add('hidden'); ans.classList.add('revealed'); });
+    ans.appendChild(flip);
+    return ans;
+}
+function charBoxes(v) {
+    return [fitBox(`${charHTML(v.char)} ${esc(v.pronunciation)}`), fitBox(esc(v.meaning), 'sub zh')];
+}
+
+/* ===== 封面（自繪：手機＋六種手勢） ===== */
+function chip(x, y, ch, roma, hot) {
+    return `<g${hot ? ' class="pulse"' : ''}><rect x="${x}" y="${y}" width="140" height="96" rx="18" fill="${hot ? '#FFD400' : '#fff'}"/>
+      <text x="${x + 70}" y="${y + 52}" text-anchor="middle" font-size="44" font-weight="900" fill="#111">${ch}</text>
+      <text x="${x + 70}" y="${y + 83}" text-anchor="middle" font-size="22" font-weight="700" fill="#444">${roma}</text></g>`;
+}
+function coverHTML() {
+    const nQ = questions.length, nAll = slideInfo.length - 1;
+    return `
+    <div class="c-text">
+      <span class="c-kicker">台語主題教學</span>
+      <h1 class="c-title">咱來<b>耍手機仔</b></h1>
+      <div class="c-roma">lán lâi sńg tshiú-ki-á</div>
+      <p class="c-desc">滑手機的手勢，台語有六個專門的動詞：<em>huê、掰、鑢、甪、攄、黜</em>。<br>先看動作猜字，再看影片、比一比，最後挑戰 ${nQ} 題選擇題。</p>
+      <div class="c-actions">
+        <button type="button" class="c-btn" id="startBtn">開始遊戲<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="c-meta">共 ${nAll} 頁（${nQ} 題選擇題）・點「?」看答案・遊戲中可用鍵盤 ← → 換頁</div>
+    </div>
+    <div class="c-art" aria-hidden="true">
+      <svg viewBox="0 0 560 420" font-family="tauhu-oo,'Noto Sans TC','Microsoft JhengHei',sans-serif">
+        <path class="flow" d="M150 88 H200 M150 220 H200 M150 352 H200 M360 88 H410 M360 220 H410 M360 352 H410" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+        <rect x="200" y="14" width="160" height="392" rx="30" fill="#111" stroke="#fff" stroke-width="6"/>
+        <rect x="214" y="58" width="132" height="296" rx="8" fill="#FFD400"/>
+        <rect x="256" y="32" width="48" height="8" rx="4" fill="#fff"/>
+        <circle cx="280" cy="380" r="13" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M280 300 V150" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14" opacity=".45"/>
+        <path d="M262 168 L280 146 L298 168" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+        <g class="swipe"><circle cx="280" cy="290" r="24" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="280" cy="290" r="9" fill="#111" opacity=".25"/></g>
+        ${chip(10, 40, '扌<tspan dx="-13">回</tspan>', 'huê', true)}
+        ${chip(10, 172, '掰', 'pué')}
+        ${chip(10, 304, '鑢', 'lù')}
+        ${chip(410, 40, '甪', 'lut')}
+        ${chip(410, 172, '攄', 'lu')}
+        ${chip(410, 304, '黜', 'thuh')}
+      </svg>
+    </div>`;
+}
+
+/* ===== 詞彙卡 ===== */
+function vocabSlide(v, i) {
+    const s = el('div', 'slide vs');
+    const gif = el('div', 'card gif');
+    gif.appendChild(tag(`詞彙 ${String(i + 1).padStart(2, '0')}・看動作`));
+    // v8：原 GIF 改為 MP4 影片（硬體解碼、只播放目前這頁，不卡頓）
+    const base = v.image.replace(/\.gif$/i, '');
+    const vid = el('video');
+    vid.src = `img/${base}.mp4`; vid.poster = `img/${base}.jpg`;
+    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+    vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('aria-label', '手勢動作');
+    vid.disablePictureInPicture = true;
+    gif.appendChild(vid);
+    s.appendChild(gif);
+    const ch = makeFlip('字・音・義', '?', charBoxes(v), { hap: true, cls: 'char' });
+    s.appendChild(ch);
+    const rows = el('div', 'rows uni');
+    [['部位', 'part'], ['動作', 'action'], ['力頭', 'force'], ['範圍', 'range']].forEach(([lab, key]) => {
+        const r = el('div', 'row');
+        r.appendChild(el('div', 'lab', lab));
+        const [h, ro] = splitHanRoma(v[key]);
+        const boxes = [fitBox(esc(h))];
+        if (ro) boxes.push(fitBox(esc(ro), 'sub'));
+        r.appendChild(makeFlip('', '?', boxes, { cls: 'small' }));
+        rows.appendChild(r);
+    });
+    s.appendChild(rows);
+    return s;
+}
+
+/* ===== 影片介紹 ===== */
+const VIDEO_SVG = `<svg viewBox="0 0 400 300" aria-hidden="true"><rect x="10" y="10" width="380" height="230" rx="26" fill="#2A2A2A" stroke="#FFD400" stroke-width="6"/>
+  <circle class="pulse" cx="200" cy="125" r="58" fill="#FFD400"/><path d="M182 95 L236 125 L182 155 Z" fill="#111"/>
+  <rect x="40" y="205" width="320" height="10" rx="5" fill="#444"/><rect x="40" y="205" width="120" height="10" rx="5" fill="#FFD400"/>
+  <rect x="150" y="248" width="100" height="16" rx="8" fill="#fff"/><rect x="110" y="268" width="180" height="16" rx="8" fill="#fff"/></svg>`;
+// 原「揤我看影片!」連結保留為「在 YouTube 開啟」，影片直接內嵌播放
+function videoBtn(url) {
+    return `<a class="ytlink" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2.5V7.3l-7.6 7.6-1.8-1.8 7.6-7.6H14zM5 5h6v2.5H7.5v9h9V13H19v6H5z"/></svg>在 YouTube 開啟</a>`;
+}
+function ytId(url) { const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/); return m ? m[1] : ''; }
+function loadYT(f) {
+    if (!f.dataset.src) return;
+    f.addEventListener('load', () => setTimeout(() => f.parentElement.classList.add('ready'), 300), { once: true });
+    f.src = f.dataset.src; f.removeAttribute('data-src');
+}
+// 到第 5 頁時，在背景依序預載四支影片（每支間隔 1.5 秒）
+let ytPreloaded = false;
+function preloadAllYT() {
+    if (ytPreloaded) return; ytPreloaded = true;
+    [...document.querySelectorAll('.yt iframe')].forEach((f, i) => setTimeout(() => loadYT(f), 600 + i * 1500));
+}
+function ytEmbed(v) {
+    // 切到該頁才載入（data-src），離開頁面自動暫停
+    return `<div class="yt" style="background-image:url(https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg)"><iframe data-src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+}
+function videoIntroSlide(v) {
+    const s = el('div', 'slide vi');
+    s.innerHTML = `<div class="art">${ytEmbed(v)}</div>
+      <div class="info"><span class="kick">影片欣賞</span><h2>${esc(v.title)}</h2>
+      <div class="chips"><span class="chip"><b>時長</b>${esc(v.time)}</span><span class="chip"><b>來源</b>${esc(v.source)}</span></div>
+      ${videoBtn(v.url)}</div>`;
+    return s;
+}
+
+/* ===== 詞彙複習 ===== */
+const PHONE_SVG = `<svg viewBox="0 0 200 380" aria-hidden="true"><rect x="8" y="8" width="184" height="364" rx="30" fill="#111" stroke="#fff" stroke-width="6"/>
+  <rect x="22" y="48" width="156" height="276" rx="8" fill="#FFD400"/><rect x="76" y="24" width="48" height="8" rx="4" fill="#fff"/>
+  <circle cx="100" cy="348" r="12" fill="none" stroke="#fff" stroke-width="4"/>
+  <text x="100" y="230" text-anchor="middle" font-size="150" font-weight="900" fill="#111" font-family="sans-serif">?</text>
+  <g class="swipe"><circle cx="150" cy="290" r="18" fill="#fff" stroke="#111" stroke-width="4"/></g></svg>`;
+function reviewSlide() {
+    const s = el('div', 'slide rv uni');
+    vocabulary.forEach((v, i) => {
+        const c = makeFlip(String(i + 1), '?', charBoxes(v), { hap: true });
+        c.style.gridArea = 'c' + i;
+        s.appendChild(c);
+    });
+    const ph = el('div', 'ph', PHONE_SVG);
+    s.appendChild(ph);
+    return s;
+}
+
+/* ===== 影片問答（三題都內嵌影片） ===== */
+function videoQSlide(v, index) {
+    const s = el('div', 'slide vq');
+    const q = el('div', 'card qc'); q.appendChild(tag('Q'));
+    const qb = el('div', 'box'); qb.appendChild(el('span', 'fit wrap', esc(v.question))); q.appendChild(qb);
+    s.appendChild(q);
+    let media;
+    {   // 三題都內嵌 YouTube（v4 起第 2、3 題也由動圖改為內嵌影片）
+        media = el('div', 'card media ytc', ytEmbed(v));   // v6 移除「看影片」標籤與「在 YouTube 開啟」列，空間讓給影片（播放器內建 YouTube 連結）
+    }
+    s.appendChild(media);
+    s.appendChild(makeFlip('答案', '?', [fitBox(esc(v.answer))], { hap: true }));
+    const info = el('div', 'info uni');
+    [['來源', v.source], ['標題', v.title], ['時長', v.time]].forEach(([l, t]) => {
+        const r = el('div', 'irow'); r.appendChild(el('div', 'lab', l)); r.appendChild(fitBox(esc(t))); info.appendChild(r);
+    });
+    s.appendChild(info);
+    return s;
+}
+
+/* ===== 詞彙比較表（橫式原樣、直式轉置） ===== */
+function tableSlide() {
+    const s = el('div', 'slide tb');
+    const tmp = document.createElement('table'); tmp.innerHTML = TABLE_HTML;
+    const rows = [...tmp.rows].map(r => [...r.cells].map(c => ({ html: c.innerHTML, bg: c.style.background || c.style.backgroundColor })));
+    const cellHTML = (h, kind, tall) => {
+        const parts = h.split(/<br\s*\/?>/i);
+        if (kind === 'head') return `<span class="zh">${charHTML(parts[0])}</span>${parts.slice(1).join('<br>')}`;
+        const roma = parts.pop();
+        return `${parts.join('<br>')}<span class="roma">${tall ? roma.trim().replace(/ +/g, '<br>') : roma}</span>`;
+    };
+    const build = (m, cls, tall) => {
+        const t = el('table', 'cmp ' + cls);
+        m.forEach((r, ri) => {
+            const tr = t.insertRow();
+            r.forEach((c, ci) => {
+                const td = document.createElement(ri === 0 || ci === 0 ? 'th' : 'td');
+                if (ri === 0 && ci === 0) td.className = 'corner';
+                else if (c.kind === 'head') { td.className = 'hd'; td.innerHTML = cellHTML(c.html, 'head'); }
+                else if (c.kind === 'rh') { td.className = 'rh'; td.innerHTML = c.html; }
+                else { td.innerHTML = cellHTML(c.html, '', tall); if (c.bg) td.style.background = c.bg; }
+                tr.appendChild(td);
+            });
+        });
+        return t;
+    };
+    const L = rows.map((r, ri) => r.map((c, ci) => ({ ...c, kind: ri === 0 && ci > 0 ? 'head' : (ci === 0 && ri > 0 ? 'rh' : '') })));
+    const P = L[0].map((_, ci) => L.map(r => r[ci]));   // 轉置：詞在左欄、屬性在上
+    P.forEach((r, ri) => r.forEach((c, ci) => { if (ri === 0 && ci > 0) { c.kind = 'rh'; } else if (ci === 0 && ri > 0) { c.kind = 'head'; } }));
+    const w = el('div', 'wrap');
+    w.appendChild(build(L, 'tL')); w.appendChild(build(P, 'tP', true));
+    s.appendChild(w);
+    return s;
+}
+function fitTable(slide) {
+    const w = slide.querySelector('.wrap'); if (!w || !w.clientWidth) return;
+    const t = [...w.querySelectorAll('.cmp')].find(x => getComputedStyle(x).display !== 'none'); if (!t) return;
+    t.style.width = t.style.height = '';
+    t.style.fontSize = '20px';
+    const k = Math.min(w.clientWidth / t.offsetWidth, w.clientHeight / t.offsetHeight) * 0.97;
+    t.style.fontSize = (20 * k) + 'px';
+    t.style.width = w.clientWidth + 'px';
+    t.style.height = Math.min(w.clientHeight, t.offsetHeight * 1.0 + (w.clientHeight - t.offsetHeight) * 0.85) + 'px';
+}
+
+/* ===== 選擇題（作答邏輯與舊版相同：答對不鎖定、答錯 1 秒後恢復） ===== */
+function questionSlide(q) {
+    const options = vocabulary.map(v => {
+        const label = v.pronunciation === 'huê' ? 'A' : v.char === '掰' ? 'B' : v.char === '鑢' ? 'C' : v.char === '甪' ? 'D' : v.char === '攄' ? 'E' : 'F';
+        const displayText = v.pronunciation ? charHTML(v.char) + ' ' + v.pronunciation : charHTML(v.char);
+        return { label, text: displayText, answer: v.char.replace(/<[^>]*>/g, '') + (v.pronunciation || '') };
+    });
+    const s = el('div', 'slide qs');
+    const c = el('div', 'card qc'); c.appendChild(tag(`第 ${q.num} 題`));
+    const qb = el('div', 'box qbox');
+    qb.appendChild(el('span', 'fit wrap', esc(q.q).replace(/\s*_{2,}\s*/g, '<span class="blank"></span>')));
+    c.appendChild(qb);
+    c.appendChild(fitBox(`<b>華語提示</b>${esc(q.hint)}`, 'hbox'));
+    s.appendChild(c);
+    const os = el('div', 'opts uni');
+    options.forEach(opt => {
+        const b = el('button', 'opt'); b.type = 'button';
+        b.innerHTML = `<span class="ol">${opt.label}</span>`;
+        b.appendChild(fitBox(opt.text));
+        b.addEventListener('click', () => checkAnswer(b, opt.answer, q.ans));
+        os.appendChild(b);
+    });
+    s.appendChild(os);
+    return s;
+}
+function checkAnswer(btn, selected, correct) {
+    const correctAnswers = correct.split('或');
+    const isCorrect = correctAnswers.some(ans => selected.includes(ans.trim()));
+    if (isCorrect) {
+        btn.classList.add('correct');
+        playSound('correct');
+    } else {
+        btn.classList.add('wrong');
+        playSound('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 1000);
+    }
+}
+
+/* ===== 文字自動縮放 ===== */
+function fitText(e) {
+    const box = e.parentElement;
+    if (!box || !box.clientWidth) return;
+    const cs = getComputedStyle(box);
+    const W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const wrap = e.classList.contains('wrap');
+    const w = wrap ? W : W * 0.9;   // 左右各留 5% 呼吸空間
+    const ok = () => wrap ? (e.scrollHeight <= h && e.scrollWidth <= e.clientWidth + 1) : (e.scrollWidth <= w && e.scrollHeight <= h);
+    const lines = (e.textContent.match(/\n/g) || []).length + 1;
+    let lo = 6, hi = Math.max(10, wrap ? h : Math.min(h / (1.15 * lines), w));
+    e.style.fontSize = hi + 'px';
+    if (ok()) return;
+    for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        e.style.fontSize = mid + 'px';
+        if (ok()) lo = mid; else hi = mid;
+    }
+    e.style.fontSize = Math.floor(lo) + 'px';
+}
+function fitSlide(s) {
+    if (!s) return;
+    s.querySelectorAll('.fit').forEach(f => { if (f.offsetParent !== null) fitText(f); });
+    // 同一組（選項、影片資訊、複習牌、詞彙四欄）字級一致，取最小值
+    [s, ...s.querySelectorAll('.uni')].filter(g => g.classList.contains('uni')).forEach(g => ['.box:not(.sub)>.fit', '.box.sub>.fit'].forEach(sel => {
+        const fs = [...g.querySelectorAll(sel)].filter(f => f.offsetParent !== null);
+        if (fs.length < 2) return;
+        const m = Math.min(...fs.map(f => parseFloat(f.style.fontSize) || 99));
+        fs.forEach(f => f.style.fontSize = m + 'px');
+    }));
+    if (s.classList.contains('tb')) fitTable(s);
+}
+
+/* ===== 建立所有頁面 ===== */
+function initGame() {
+    const stage = document.getElementById('stage');
+    const slides = [];
+    const add = (node, label, name, sec) => { slides.push(node); slideInfo.push({ label, name, sec }); };
+    add(el('div', 'slide cover'), '入口', '入口頁', '');
+    vocabulary.forEach((v, i) => add(vocabSlide(v, i), `詞彙 ${i + 1}`, `詞彙${i + 1}：${charHTML(v.char)}`, '詞彙'));
+    add(videoIntroSlide(videos[0]), '影片', '影片介紹', '影片與複習');
+    add(reviewSlide(), '複習', '詞彙複習', '影片與複習');
+    for (let i = 1; i < 4; i++) add(videoQSlide(videos[i], i), `影片問答 ${i}`, `影片問答${i}`, '影片與複習');
+    add(tableSlide(), '比較表', '詞彙比較表', '影片與複習');
+    questions.forEach(q => add(questionSlide(q), `第${q.num}題`, `第${q.num}題`, '選擇題'));
+    slides[0].innerHTML = coverHTML();
+    slides.forEach((s, i) => { s.id = 'slide-' + i; stage.appendChild(s); });
+    document.getElementById('startBtn').addEventListener('click', () => showSlide(1));
+    buildList();
+    showSlide(0);
+}
+const LAST = () => slideInfo.length - 1;
+function showSlide(index) {
+    const target = document.getElementById('slide-' + index);
+    if (!target) return;
+    document.querySelectorAll('.slide').forEach(s => { s.classList.remove('active'); s.inert = true; });
+    target.classList.add('active');
+    target.inert = false;
+    currentSlide = index;
+    document.body.classList.toggle('is-cover', index === 0);
+    document.getElementById('qno').textContent = slideInfo[index].label;
+    document.getElementById('count').innerHTML = `${index}<small>/${LAST()}</small>`;
+    document.getElementById('bar').style.width = `${(index / LAST()) * 100}%`;
+    document.getElementById('prevBtn').disabled = index <= 1;
+    document.getElementById('nextBtn').disabled = index >= LAST();
+    // 手勢動畫：只播放目前這頁
+    document.querySelectorAll('.vs video').forEach(vd => { if (target.contains(vd)) { vd.currentTime = 0; const p = vd.play(); if (p && p.catch) p.catch(() => {}); } else vd.pause(); });
+    // 內嵌影片：其他頁暫停，目前頁第一次顯示才載入
+    document.querySelectorAll('.yt iframe[src]').forEach(f => { try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'); } catch (e) {} });
+    // 目前頁與前後頁先載入（到影片頁時已就緒）
+    if (index >= 5) preloadAllYT();   // 第 5 頁起才在背景預載影片，避免和手勢動畫搶資源
+    [index - 1, index, index + 1, index + 2].forEach(k => { const sl = document.getElementById('slide-' + k); if (sl) sl.querySelectorAll('.yt iframe[data-src]').forEach(loadYT); });
+    fitSlide(target);
+}
+function nextSlide() { if (currentSlide >= 1 && currentSlide < LAST()) showSlide(currentSlide + 1); }
+function prevSlide() { if (currentSlide > 1) showSlide(currentSlide - 1); }
+
+/* ===== 題目一覽 ===== */
+const list = document.getElementById('list');
+function buildList() {
+    const g = document.getElementById('listGrid');
+    let sec = null;
+    for (let i = 1; i <= LAST(); i++) {
+        const info = slideInfo[i];
+        if (info.sec !== sec) { sec = info.sec; g.appendChild(el('div', 'l-sec', sec)); }
+        const b = el('button', 'l-item', `<span>${i}</span>${info.name}`);
+        b.type = 'button'; b.dataset.i = i;
+        b.addEventListener('click', () => { closeList(); showSlide(i); });
+        g.appendChild(b);
+    }
+}
+function openList() {
+    list.querySelectorAll('.l-item').forEach(b => b.classList.toggle('cur', +b.dataset.i === currentSlide));
+    list.hidden = false;
+    const cur = list.querySelector('.l-item.cur') || list.querySelector('.l-item');
+    if (cur) { cur.focus(); cur.scrollIntoView({ block: 'center' }); }
+}
+function closeList() { list.hidden = true; }
+document.getElementById('listBtn').addEventListener('click', openList);
+document.getElementById('listClose').addEventListener('click', closeList);
+document.getElementById('homeBtn').addEventListener('click', () => showSlide(0));
+document.getElementById('sndBtn').addEventListener('click', toggleSound);
+
+document.addEventListener('keydown', (e) => {
+    if (!list.hidden) { if (e.key === 'Escape') closeList(); return; }
+    if (!document.getElementById('tqrfull').hidden) return;
+    if (currentSlide === 0) return;   // 入口頁：只能按「開始遊戲」進入
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+});
+// 禁止右鍵選單（與舊版相同）
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+
+let rt;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fitSlide(document.getElementById('slide-' + currentSlide)), 80); });
+initGame();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlide(document.getElementById('slide-' + currentSlide)));
+</script>
+<div id="tqrfull" hidden title="點一下關閉"><div class="qrimg"><svg viewBox="0 0 39 39" role="img" aria-label="本課講義 QR code：咱來耍手機仔"><rect width="39" height="39" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M9 1h1v1h-1zM14 1h3v1h-3zM18 1h1v1h-1zM25 1h4v1h-4zM9 2h2v1h-2zM12 2h3v1h-3zM18 2h2v1h-2zM26 2h3v1h-3zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM24 3h1v1h-1zM28 3h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM18 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h2v1h-2zM9 5h2v1h-2zM12 5h2v1h-2zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM23 5h3v1h-3zM27 5h2v1h-2zM9 6h3v1h-3zM13 6h4v1h-4zM20 6h1v1h-1zM23 6h3v1h-3zM28 6h2v1h-2zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM10 8h1v1h-1zM12 8h3v1h-3zM18 8h2v1h-2zM25 8h2v1h-2zM4 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h2v1h-2zM32 9h3v1h-3zM36 9h2v1h-2zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM18 10h3v1h-3zM23 10h2v1h-2zM28 10h1v1h-1zM30 10h3v1h-3zM34 10h4v1h-4zM1 11h1v1h-1zM4 11h2v1h-2zM7 11h9v1h-9zM18 11h1v1h-1zM22 11h2v1h-2zM25 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM33 11h1v1h-1zM36 11h2v1h-2zM1 12h1v1h-1zM4 12h1v1h-1zM8 12h2v1h-2zM11 12h1v1h-1zM15 12h3v1h-3zM19 12h1v1h-1zM22 12h1v1h-1zM25 12h2v1h-2zM28 12h1v1h-1zM33 12h1v1h-1zM37 12h1v1h-1zM1 13h2v1h-2zM4 13h1v1h-1zM6 13h3v1h-3zM12 13h1v1h-1zM14 13h3v1h-3zM18 13h1v1h-1zM22 13h1v1h-1zM24 13h3v1h-3zM29 13h3v1h-3zM36 13h1v1h-1zM2 14h5v1h-5zM9 14h1v1h-1zM15 14h2v1h-2zM18 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM29 14h1v1h-1zM31 14h2v1h-2zM34 14h1v1h-1zM36 14h2v1h-2zM1 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h3v1h-3zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM35 15h1v1h-1zM37 15h1v1h-1zM2 16h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM20 16h2v1h-2zM25 16h2v1h-2zM36 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h4v1h-4zM15 17h1v1h-1zM17 17h1v1h-1zM23 17h3v1h-3zM30 17h3v1h-3zM34 17h2v1h-2zM37 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM9 18h1v1h-1zM11 18h4v1h-4zM16 18h2v1h-2zM22 18h2v1h-2zM27 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h3v1h-3zM37 18h1v1h-1zM1 19h7v1h-7zM10 19h1v1h-1zM13 19h3v1h-3zM17 19h1v1h-1zM20 19h2v1h-2zM23 19h3v1h-3zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h6v1h-6zM3 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM10 20h4v1h-4zM15 20h1v1h-1zM21 20h2v1h-2zM27 20h1v1h-1zM30 20h1v1h-1zM32 20h2v1h-2zM35 20h3v1h-3zM4 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM13 21h3v1h-3zM18 21h1v1h-1zM20 21h10v1h-10zM31 21h3v1h-3zM37 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM9 22h1v1h-1zM11 22h3v1h-3zM16 22h1v1h-1zM20 22h3v1h-3zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM36 22h2v1h-2zM1 23h1v1h-1zM5 23h1v1h-1zM7 23h10v1h-10zM18 23h1v1h-1zM22 23h2v1h-2zM26 23h2v1h-2zM30 23h1v1h-1zM32 23h6v1h-6zM1 24h3v1h-3zM11 24h3v1h-3zM17 24h1v1h-1zM19 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h1v1h-1zM30 24h2v1h-2zM33 24h1v1h-1zM2 25h3v1h-3zM6 25h2v1h-2zM9 25h1v1h-1zM11 25h4v1h-4zM18 25h2v1h-2zM22 25h1v1h-1zM24 25h1v1h-1zM27 25h3v1h-3zM31 25h1v1h-1zM37 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM9 26h2v1h-2zM12 26h1v1h-1zM18 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM27 26h2v1h-2zM30 26h1v1h-1zM32 26h1v1h-1zM36 26h2v1h-2zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h2v1h-2zM10 27h1v1h-1zM12 27h5v1h-5zM19 27h6v1h-6zM26 27h1v1h-1zM28 27h4v1h-4zM33 27h2v1h-2zM36 27h2v1h-2zM2 28h2v1h-2zM6 28h1v1h-1zM9 28h1v1h-1zM11 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h2v1h-2zM29 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM37 28h1v1h-1zM1 29h4v1h-4zM7 29h2v1h-2zM10 29h2v1h-2zM13 29h3v1h-3zM17 29h5v1h-5zM23 29h1v1h-1zM28 29h6v1h-6zM35 29h2v1h-2zM9 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h2v1h-2zM20 30h7v1h-7zM28 30h2v1h-2zM33 30h1v1h-1zM36 30h2v1h-2zM10 31h1v1h-1zM13 31h4v1h-4zM18 31h1v1h-1zM20 31h1v1h-1zM27 31h3v1h-3zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM11 32h4v1h-4zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h2v1h-2zM25 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h7v1h-7zM25 33h3v1h-3zM29 33h6v1h-6zM36 33h1v1h-1zM9 34h2v1h-2zM13 34h1v1h-1zM15 34h2v1h-2zM19 34h1v1h-1zM21 34h5v1h-5zM30 34h1v1h-1zM33 34h1v1h-1zM35 34h3v1h-3zM13 35h2v1h-2zM17 35h2v1h-2zM22 35h1v1h-1zM24 35h2v1h-2zM28 35h1v1h-1zM30 35h1v1h-1zM33 35h1v1h-1zM37 35h1v1h-1zM11 36h1v1h-1zM16 36h1v1h-1zM18 36h2v1h-2zM22 36h1v1h-1zM24 36h3v1h-3zM28 36h2v1h-2zM31 36h1v1h-1zM33 36h2v1h-2zM10 37h1v1h-1zM12 37h1v1h-1zM14 37h7v1h-7zM23 37h9v1h-9zM36 37h2v1h-2z"/><path fill="#000" fill-rule="evenodd" d="M3.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM33.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM33.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM33.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM3.2 31h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 32h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 33h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9z"/><text text-anchor="middle" dominant-baseline="central" font-family='"Microsoft JhengHei","PingFang TC","Noto Sans TC","IansuiHak",sans-serif' font-weight="700" font-size="5.18" fill="#FF0033" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><tspan x="19.5" y="19.50">咱來耍手機仔</tspan></text></svg></div><div class="qrft"><div class="qrh">點一下畫面關閉</div><div class="qrc">© 2026 詹宗龍（臺中明道中學）</div></div></div>
+<script>
+/* 全螢幕／QR code（QR 連本網頁網址） */
+(function(){
+var d=document,de=d.documentElement,b=d.getElementById('tqrb'),fb=d.getElementById('tqrf'),f=d.getElementById('tqrfull'),fs=false;
+function fsEl(){return d.fullscreenElement||d.webkitFullscreenElement;}
+function fsReq(){var r=de.requestFullscreen||de.webkitRequestFullscreen;if(!r)return Promise.reject();var x=r.call(de);return x&&x.then?x:Promise.resolve();}
+function fsExit(){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&fsEl()){var q=x.call(d);if(q&&q.catch)q.catch(function(){});}}
+if(!(de.requestFullscreen||de.webkitRequestFullscreen)){fb.parentNode.removeChild(fb);fb=null;}
+function close(){if(f.hidden)return;f.hidden=true;if(fs)fsExit();fs=false;}
+b.addEventListener('click',function(){f.hidden=false;if(!fsEl())fsReq().then(function(){fs=true;}).catch(function(){});b.blur();});
+if(fb)fb.addEventListener('click',function(){if(fsEl())fsExit();else fsReq().catch(function(){});fb.blur();});
+f.addEventListener('click',close);
+d.addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();},true);
+function fsc(){var on=!!fsEl(),t=on?'離開全螢幕':'全螢幕';if(fb){fb.classList.toggle('on',on);fb.title=t;fb.setAttribute('aria-label',t);}if(!on&&fs){fs=false;f.hidden=true;}}
+d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenchange',fsc);
+})();
+</script>
+</body>
+</html>
