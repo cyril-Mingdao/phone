@@ -3,6 +3,7 @@
   【著作權聲明】
   咱來耍手機仔 - 台語學習遊戲 — 台語教學網頁
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  2026-12-04 v8 手勢動畫 GIF 改為 MP4（只播放目前頁、不卡頓）；YouTube 背景預載改到第 5 頁才開始。
   2026-12-04 v7 影片載入加速：按「開始遊戲」後背景預載全部影片；播放器就緒前顯示縮圖與播放鈕（不再一片黑）。
   2026-12-04 v6 影片問答移除「看影片」標籤與「在 YouTube 開啟」列，影片再放大。
   2026-12-04 v5 影片問答題目列縮矮讓給影片；影片介紹標題不斷行；影片先顯示縮圖、預連線並預載前後頁以加快載入。
@@ -144,7 +145,7 @@ body.is-cover .nav{border-top-color:transparent}
   grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr);
   grid-template-areas:"gif rows" "char rows"}
 .vs .gif{grid-area:gif;display:flex;align-items:center;justify-content:center;padding:calc(var(--gap) + 1.6em) var(--gap) var(--gap)}
-.vs .gif img{width:100%;height:100%;object-fit:contain;display:block}
+.vs .gif video{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none}
 .vs .char{grid-area:char}
 .vs .rows{grid-area:rows;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap);min-height:0}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);min-height:0}
@@ -433,8 +434,14 @@ function vocabSlide(v, i) {
     const s = el('div', 'slide vs');
     const gif = el('div', 'card gif');
     gif.appendChild(tag(`詞彙 ${String(i + 1).padStart(2, '0')}・看動作`));
-    const img = el('img'); img.src = `img/${v.image}`; img.alt = '手勢動作'; img.draggable = false;
-    gif.appendChild(img);
+    // v8：原 GIF 改為 MP4 影片（硬體解碼、只播放目前這頁，不卡頓）
+    const base = v.image.replace(/\.gif$/i, '');
+    const vid = el('video');
+    vid.src = `img/${base}.mp4`; vid.poster = `img/${base}.jpg`;
+    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+    vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('aria-label', '手勢動作');
+    vid.disablePictureInPicture = true;
+    gif.appendChild(vid);
     s.appendChild(gif);
     const ch = makeFlip('字・音・義', '?', charBoxes(v), { hap: true, cls: 'char' });
     s.appendChild(ch);
@@ -467,11 +474,11 @@ function loadYT(f) {
     f.addEventListener('load', () => setTimeout(() => f.parentElement.classList.add('ready'), 300), { once: true });
     f.src = f.dataset.src; f.removeAttribute('data-src');
 }
-// 按「開始遊戲」後，趁學生看詞彙卡時在背景依序預載四支影片（每支間隔 1.5 秒）
+// 到第 5 頁時，在背景依序預載四支影片（每支間隔 1.5 秒）
 let ytPreloaded = false;
 function preloadAllYT() {
     if (ytPreloaded) return; ytPreloaded = true;
-    [...document.querySelectorAll('.yt iframe')].forEach((f, i) => setTimeout(() => loadYT(f), 1200 + i * 1500));
+    [...document.querySelectorAll('.yt iframe')].forEach((f, i) => setTimeout(() => loadYT(f), 600 + i * 1500));
 }
 function ytEmbed(v) {
     // 切到該頁才載入（data-src），離開頁面自動暫停
@@ -655,7 +662,7 @@ function initGame() {
     questions.forEach(q => add(questionSlide(q), `第${q.num}題`, `第${q.num}題`, '選擇題'));
     slides[0].innerHTML = coverHTML();
     slides.forEach((s, i) => { s.id = 'slide-' + i; stage.appendChild(s); });
-    document.getElementById('startBtn').addEventListener('click', () => { showSlide(1); preloadAllYT(); });
+    document.getElementById('startBtn').addEventListener('click', () => showSlide(1));
     buildList();
     showSlide(0);
 }
@@ -673,9 +680,12 @@ function showSlide(index) {
     document.getElementById('bar').style.width = `${(index / LAST()) * 100}%`;
     document.getElementById('prevBtn').disabled = index <= 1;
     document.getElementById('nextBtn').disabled = index >= LAST();
+    // 手勢動畫：只播放目前這頁
+    document.querySelectorAll('.vs video').forEach(vd => { if (target.contains(vd)) { vd.currentTime = 0; const p = vd.play(); if (p && p.catch) p.catch(() => {}); } else vd.pause(); });
     // 內嵌影片：其他頁暫停，目前頁第一次顯示才載入
     document.querySelectorAll('.yt iframe[src]').forEach(f => { try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'); } catch (e) {} });
     // 目前頁與前後頁先載入（到影片頁時已就緒）
+    if (index >= 5) preloadAllYT();   // 第 5 頁起才在背景預載影片，避免和手勢動畫搶資源
     [index - 1, index, index + 1, index + 2].forEach(k => { const sl = document.getElementById('slide-' + k); if (sl) sl.querySelectorAll('.yt iframe[data-src]').forEach(loadYT); });
     fitSlide(target);
 }
