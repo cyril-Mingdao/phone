@@ -828,7 +828,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《咱來耍手機仔》", "img": ["handout-1.webp?v=5c8c3968", "handout-2.webp?v=2d09aeea", "handout-3.webp?v=019bac83", "handout-4.webp?v=7c6faed4", "handout-5.webp?v=c2765015", "handout-6.webp?v=958f5211"], "pdf": "handout.pdf?v=83d5245e", "name": "詹宗龍-咱來耍手機仔-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=515adb4b"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《咱來耍手機仔》", "img": ["handout-personal-1.webp?v=13df4c31", "handout-personal-2.webp?v=c84692ed"], "pdf": "handout-personal.pdf?v=491cfa1b", "name": "詹宗龍-咱來耍手機仔-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=9dc128f1"}], LINKS = [];
+  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《咱來耍手機仔》", "img": ["handout-1.webp?v=5c8c3968", "handout-2.webp?v=2d09aeea", "handout-3.webp?v=019bac83", "handout-4.webp?v=7c6faed4", "handout-5.webp?v=c2765015", "handout-6.webp?v=958f5211"], "pdf": "handout.pdf?v=83d5245e", "name": "詹宗龍-咱來耍手機仔-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=515adb4b"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《咱來耍手機仔》", "img": ["handout-personal-1.webp?v=f1e0cd5f", "handout-personal-2.webp?v=c84692ed"], "pdf": "handout-personal.pdf?v=491cfa1b", "name": "詹宗龍-咱來耍手機仔-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=f0aa856b"}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
