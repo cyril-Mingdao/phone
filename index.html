@@ -174,10 +174,11 @@ body.is-cover .nav{border-top-color:transparent}
 .yt::after{content:"影片載入中…";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-weight:900;font-size:clamp(11px,2.4cqmin,20px);color:var(--white);background:rgba(17,17,17,.75);padding:.35em .9em;border-radius:999px;white-space:nowrap;animation:blink 1.2s ease-in-out infinite}
 .yt.ready::before,.yt.ready::after{display:none}
 @keyframes blink{50%{opacity:.45}}
-/* v11 滑鼠移到影片上：中央顯示「播放／暫停」大圖示＋提示字，點一下切換（底部 16% 留給 YouTube 控制列） */
-.ytctl{position:absolute;left:0;right:0;top:0;bottom:16%;z-index:2;border:0;padding:0;background:transparent;cursor:pointer;display:none}
+/* v11 滑鼠移到影片上：中央顯示「播放／暫停」大圖示＋提示字，點一下切換（讓開 YouTube 自己的鈕：右上音量／CC／設定、右下全螢幕、底部控制列） */
+.ytctl{--b:calc(100% - max(16%,56px));position:absolute;inset:0;clip-path:polygon(0 0,calc(100% - 200px) 0,calc(100% - 200px) 56px,100% 56px,100% calc(100% - 136px),calc(100% - 84px) calc(100% - 136px),calc(100% - 84px) var(--b),0 var(--b));z-index:2;border:0;padding:0;background:transparent;cursor:pointer;display:none}
 .yt.ready .ytctl{display:block}
-.ytctl .ic{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4cqmin,12px);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.yt.nat .ytctl{display:none}
+.ytctl .ic{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4cqmin,12px);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none}
 .ytctl .ic i{display:block;width:clamp(56px,12cqmin,120px);aspect-ratio:1;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/58% no-repeat;box-shadow:0 0 0 clamp(3px,.6cqmin,6px) rgba(17,17,17,.85),0 6px 22px rgba(0,0,0,.55)}
 .yt[data-st="play"] .ytctl .ic i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 6h3.6v12H7zM13.4 6H17v12h-3.6z' fill='%23111'/%3E%3C/svg%3E")}
 .ytctl .ic b{font-size:clamp(12px,2.6cqmin,22px);font-weight:900;color:var(--white);background:rgba(17,17,17,.85);padding:.3em .95em;border-radius:999px;white-space:nowrap}
@@ -536,9 +537,22 @@ function preloadAllYT() {
     [...document.querySelectorAll('.yt iframe')].forEach((f, i) => setTimeout(() => loadYT(f), 600 + i * 1500));
 }
 function ytCmd(f, func) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*'); } catch (e) {} }
+// CC 字幕預設關：播放器回報「字幕已載入」（apiInfoDelivery）才下得了指令；每支影片只關一次，之後老師要開就開
+function ccOff(y, f) {
+    if (y._cc) return; y._cc = true;
+    [0, 300, 800, 1500].forEach(ms => setTimeout(() => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*'); } catch (e) {} }, ms));
+}
+// 點了 YouTube 自己的鈕（CC、設定、全螢幕…）：透明層先讓開，選單才點得到；滑鼠離開影片就恢復，8 秒後把鍵盤還給簡報筆
+let natT;
+const natOff = () => document.querySelectorAll('.yt.nat').forEach(y => y.classList.remove('nat'));
+const keyBack = () => { clearTimeout(natT); const f = document.activeElement; if (f && f.matches('.yt iframe') && document.fullscreenElement !== f) { f.blur(); window.focus(); } };
+window.addEventListener('blur', () => setTimeout(() => { const f = document.activeElement; if (!f || !f.matches('.yt iframe')) return; f.parentElement.classList.add('nat'); clearTimeout(natT); natT = setTimeout(keyBack, 8000); }));
+['mouseover', 'pointerdown'].forEach(k => document.addEventListener(k, e => { if (document.querySelector('.yt.nat') && !(e.target.closest && e.target.closest('.yt.nat'))) { natOff(); keyBack(); } }, true));
+document.addEventListener('fullscreenchange', () => { clearTimeout(natT); natT = setTimeout(keyBack, 600); });
 window.addEventListener('message', e => {
     if (!/youtube/.test(e.origin)) return;
     let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (d && d.event === 'apiInfoDelivery' && d.info && d.info.captions) { const r = [...document.querySelectorAll('.yt iframe')].find(x => x.contentWindow === e.source); if (r) ccOff(r.parentElement, r); }
     const st = d && d.info && d.info.playerState;
     if (typeof st !== 'number') return;
     const f = [...document.querySelectorAll('.yt iframe')].find(x => x.contentWindow === e.source);
